@@ -1,0 +1,22 @@
+:root {
+  --color-background: #faf9ff;
+  --color-surface: #fff;
+  --color-text-primary: #11112b;
+  --color-text-secondary: #666478;
+  --color-primary: #6d28d9;
+  --color-primary-hover: #5b21b6;
+  --color-accent: #a78bfa;
+  --color-surface-soft: #ede9fe;
+  --color-surface-dark: #171338;
+  --color-highlight: #f4c66c;
+  --color-border: #e5e2ec;
+  --color-border-strong: #d8d3e5;
+  --color-success: #047857;
+  --color-error: #be123c;
+  --color-warning: #92400e;
+  --color-on-primary: #fff;
+  --color-on-dark: #fff;
+  --shadow-card: 0 0 0 1px #11112b0a, 0 10px 34px -8px #17133822;
+  --serif: "Instrument Serif", Georgia, serif;
+  --body: "Geist Sans", Arial, sans-serif;
+}

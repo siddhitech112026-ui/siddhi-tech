@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+<defs>
+ <linearGradient id="plaster" x2=".88" y2=".9" gradientUnits="objectBoundingBox"><stop stop-color="#f4dfc2"/><stop offset=".55" stop-color="#d7b794"/><stop offset="1" stop-color="#aa8467"/></linearGradient>
+ <linearGradient id="floor" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9d8169"/><stop offset=".4" stop-color="#dbbf9f"/><stop offset="1" stop-color="#f0d9b7"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9aa6a1"/><stop offset="1" stop-color="#dfdbb9"/></linearGradient>
+ <linearGradient id="shadow"><stop stop-color="#614735"/><stop offset="1" stop-color="#b39479"/></linearGradient>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter>
+ <pattern id="slats" width="3.4" height="8" patternUnits="userSpaceOnUse"><rect width="3.4" height="8" fill="#694e3f"/><path d="M1 0v8" stroke="#99745a" stroke-width=".9"/></pattern>
+</defs>
+<rect width="640" height="440" fill="url(#sky)"/>
+<path d="M0 175Q75 140 156 155T360 148T530 153T640 124V300H0" fill="#84876a"/>
+<path d="M0 195Q77 159 180 180T360 175T640 162V300H0" fill="#747961"/>
+<path d="M0 220Q143 174 310 206T640 178V300H0" fill="#676e56"/>
+<path d="M0 260L640 224V440H0" fill="url(#floor)"/>
+<!-- Repeated vaults recede toward the courtyard. Each arch has a deep reveal. -->
+<path d="M0 0H465V247L400 256V142Q400 97 367 99Q333 101 333 146V265L299 270V140Q299 73 254 76Q208 79 208 147V280L164 285V129Q164 44 104 49Q45 54 45 145V301L0 308Z" fill="url(#shadow)"/>
+<path d="M0 0H453V245L393 253V136Q393 94 365 95Q328 97 328 143V262L289 267V132Q289 68 250 70Q201 72 201 143V277L151 283V117Q151 38 99 40Q33 42 33 139V298L0 301Z" fill="url(#plaster)"/>
+<path d="M448 0H640V274L456 246Z" fill="#d8b99b"/>
+<path d="M489 53L617 39V235L489 224Z" fill="#a6886c"/><path d="M495 57L610 45V228L495 219Z" fill="url(#slats)"/>
+<path d="M0 302L32 298L176 358L137 370ZM151 283L201 277L329 318L286 327ZM289 267L328 262L429 292L395 298ZM393 253L448 245L534 266L493 278Z" fill="#705a4b" opacity=".36"/>
+<g fill="none" stroke="#8d7862" opacity=".38"><path d="M0 351L640 253M0 419L640 272M200 440L640 290M0 301L390 440M177 277L640 402M339 256L640 319"/></g>
+<ellipse cx="430" cy="342" rx="123" ry="16" fill="#705744" opacity=".24"/>
+<!-- Travertine console, shown in axonometric section. -->
+<path d="M315 302L454 278L538 297L391 327Z" fill="#e9d3ab"/><path d="M315 302L391 327V337L315 314Z" fill="#ad8e70"/><path d="M391 327L538 297V308L391 337Z" fill="#c2a481"/>
+<path d="M342 322L357 327V355L342 349ZM493 315L507 312V332L493 335Z" fill="#856b55"/><path d="M357 327L368 324V351L357 355Z" fill="#b79875"/>
+<ellipse cx="445" cy="298" rx="13" ry="3" fill="#8d7965"/><path d="M436 278Q429 287 438 296Q446 300 453 294Q458 285 449 278L448 271H438Z" fill="#605246"/>
+<g stroke="#4c503a" fill="none" stroke-width="1.4"><path d="M443 274Q446 244 427 226M443 269Q457 248 461 226M443 265Q435 248 412 247"/></g>
+<g fill="#697152"><ellipse cx="427" cy="231" rx="7" ry="2.4" transform="rotate(45 427 231)"/><ellipse cx="433" cy="240" rx="7" ry="2.5" transform="rotate(-35 433 240)"/><ellipse cx="456" cy="244" rx="7" ry="2.5" transform="rotate(-45 456 244)"/><ellipse cx="459" cy="232" rx="6" ry="2" transform="rotate(66 459 232)"/><ellipse cx="416" cy="248" rx="7" ry="2.5"/></g>
+<rect width="640" height="440" filter="url(#grain)" opacity=".09" style="mix-blend-mode:multiply"/>
+</svg>
