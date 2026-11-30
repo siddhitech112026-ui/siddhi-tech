@@ -2,7 +2,6 @@ import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Check, ChevronDown, Layers3 } from "lucide-react";
 import { categories, enquiryUrl, packages } from "./catalogue.js";
-import "./pricing.css";
 
 const web = "website-development";
 const combined = "combination-packages";
@@ -234,15 +233,15 @@ export function Pricing() {
 export function PricePreview() {
   const selected = [
     "landing-page",
-    "business-website",
-    "professional-website",
+    "branding-packages",
+    "basic-seo",
     "business-starter-kit",
   ];
   return (
     <section className="pc-preview" aria-labelledby="pricing-preview-title">
       <div className="pc-preview-head">
         <h2 id="pricing-preview-title">
-          Professional solutions.
+          Premium creativity.
           <br />
           <em>Transparent pricing.</em>
         </h2>

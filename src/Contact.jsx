@@ -2,9 +2,10 @@ import React, { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { categories, packages } from "./catalogue";
 import { industries, env } from "./content";
-import { HeroArt } from "./Visuals";
 import { ContactLinks } from "./ContactLinks";
-export default function Contact() {
+export default function Contact({ compact = false }) {
+  const [phone, setPhone] = useState("");
+  const Heading = compact ? "h2" : "h1";
   const [params] = useSearchParams();
 
   const first =
@@ -52,21 +53,34 @@ export default function Contact() {
     }
   }
   return (
-    <section className="wrap split contact-page">
+    <section
+      className={
+        "wrap split contact-page" + (compact ? " contact-compact" : "")
+      }
+    >
       <aside>
         <small className="eyebrow">Contact the studio</small>
-        <h1>
-          Tell us about
+        <Heading>
+          {compact ? "Your ambition." : "Tell us about"}
           <br />
-          <em>your project.</em>
-        </h1>
+          <em>{compact ? "Our creativity." : "your project."}</em>
+        </Heading>
         <p>
           Share what you have in mind. We’ll use your brief to discuss the right
           scope, deliverables and next steps.
         </p>
-        <div className="contact-art">
-          <HeroArt />
-        </div>
+        {!compact && (
+          <div className="contact-art">
+            <img
+              src="/beyond/contact-studio.webp"
+              srcSet="/beyond/contact-studio-640.webp 640w, /beyond/contact-studio.webp 1536w"
+              sizes="(max-width:700px) 90vw, 42vw"
+              width="1536"
+              height="1024"
+              alt="Illustrative studio worktable with creative project materials"
+            />
+          </div>
+        )}
         <p>Bengaluru, Karnataka, India</p>
         <ContactLinks
           message={
@@ -109,31 +123,46 @@ export default function Contact() {
                 pattern=".*\S.*"
               />
             </label>
+            {!compact && (
+              <label>
+                Business or company name
+                <input
+                  name="business"
+                  autoComplete="organization"
+                  maxLength="160"
+                />
+              </label>
+            )}
             <label>
-              Business or company name
+              {compact ? "Email address (or phone below)" : "Email address *"}
               <input
-                name="business"
-                autoComplete="organization"
-                maxLength="160"
+                type="email"
+                name="email"
+                autoComplete="email"
+                required={!compact || !phone.trim()}
               />
             </label>
             <label>
-              Email address *
-              <input type="email" name="email" autoComplete="email" required />
-            </label>
-            <label>
               Phone number
-              <input type="tel" name="phone" autoComplete="tel" />
+              <input
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
             </label>
-            <label>
-              Industry
-              <select name="industry">
-                <option value="">Select industry</option>
-                {industries.map(([name]) => (
-                  <option key={name}>{name}</option>
-                ))}
-              </select>
-            </label>
+            {!compact && (
+              <label>
+                Industry
+                <select name="industry">
+                  <option value="">Select industry</option>
+                  {industries.map(([name]) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label>
               Service required *
               <select
@@ -153,47 +182,53 @@ export default function Contact() {
                 ))}
               </select>
             </label>
-            <label>
-              Selected package
-              <select
-                name="package"
-                value={pack}
-                onChange={(e) => setPack(e.target.value)}
-              >
-                <option value="">To be discussed</option>
-                {packages
-                  .filter((p) => p.service === service)
-                  .map((p) => (
-                    <option key={p.slug} value={p.slug}>
-                      {p.name}
-                    </option>
+            {!compact && (
+              <label>
+                Selected package
+                <select
+                  name="package"
+                  value={pack}
+                  onChange={(e) => setPack(e.target.value)}
+                >
+                  <option value="">To be discussed</option>
+                  {packages
+                    .filter((p) => p.service === service)
+                    .map((p) => (
+                      <option key={p.slug} value={p.slug}>
+                        {p.name}
+                      </option>
+                    ))}
+                </select>
+              </label>
+            )}
+            {!compact && (
+              <label>
+                Estimated budget
+                <select name="budget">
+                  <option value="">Select budget</option>
+                  {[
+                    "Below ₹5,000",
+                    "₹5,000–₹10,000",
+                    "₹10,000–₹25,000",
+                    "₹25,000–₹50,000",
+                    "Above ₹50,000",
+                    "Not decided yet",
+                  ].map((v) => (
+                    <option key={v}>{v}</option>
                   ))}
-              </select>
-            </label>
-            <label>
-              Estimated budget
-              <select name="budget">
-                <option value="">Select budget</option>
-                {[
-                  "Below ₹5,000",
-                  "₹5,000–₹10,000",
-                  "₹10,000–₹25,000",
-                  "₹25,000–₹50,000",
-                  "Above ₹50,000",
-                  "Not decided yet",
-                ].map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <label className="full">
-              Expected timeline
-              <input
-                name="timeline"
-                maxLength="160"
-                placeholder="When would you like to launch?"
-              />
-            </label>
+                </select>
+              </label>
+            )}
+            {!compact && (
+              <label className="full">
+                Expected timeline
+                <input
+                  name="timeline"
+                  maxLength="160"
+                  placeholder="When would you like to launch?"
+                />
+              </label>
+            )}
             <label className="full">
               Project requirements *
               <textarea

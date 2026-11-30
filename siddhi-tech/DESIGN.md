@@ -1,105 +1,79 @@
-# OneZeroLabs
+# Visionix Creative
 
 ## Overview
 
-**Product:** OneZeroLabs
-**URL:** https://www.onezerolabs.in/
-**Surface type:** dashboard
-**Audience:** Business users and internal teams
-**Brand character:** Data-driven application interface with a rich, diverse color palette and 6 typefaces.
+**Product:** Visionix Creative
+**URL:** https://visionixcreative.ai/
+**Surface type:** marketing
+**Audience:** Business decision-makers and potential customers
+**Brand character:** Conversion-focused marketing presence with a rich, diverse color palette and 3 typefaces.
 
 ### Design Principles
 
-- Data visibility — the most important metric should be visible without interaction.
-- Progressive disclosure — surface summaries, reveal detail on demand.
-- Efficiency over decoration — every pixel should communicate state or enable action.
+- Consistency over novelty — reuse existing patterns before inventing new ones.
+- Token-driven — every visual decision references a token, not a magic number.
+- Accessible by default — compliance is a baseline, not a feature.
 
 ## Colors
 
 | Token | Value | Role |
 |-------|-------|------|
-| color-14 | `#FFFFFF` | Background |
-| color-1 | `#09090B` | Text Primary |
-| color-2 | `#404040` | Text Primary |
-| color-3 | `#525252` | Text Primary |
-| color-5 | `#667085` | Text Secondary |
-| color-6 | `#737373` | Text Secondary |
-| color-8 | `#A3A3A3` | Text Secondary |
-| color-4 | `#047857` | Accent |
-| color-7 | `#E11D48` | Accent |
-| color-10 | `#F5C86B` | Accent |
-| color-11 | `#E6E6E6` | Border |
-| color-12 | `#E5E7EB` | Border |
-| color-13 | `#F5F5F5` | Border |
-| color-9 | `#F19AA6` | Background Dark |
+| --text | `#142033` | Text Primary |
+| color-6 | `#F3F8FB` | Background |
+| color-2 | `#687487` | Text Secondary |
+| color-3 | `#7A8595` | Text Secondary |
+| color-4 | `#168BD6` | Accent |
+| color-5 | `#35B7EE` | Accent |
+| color-7 | `#FFFFFF` | Text Light |
 
 ## Typography
 
-**Font stack:** __Instrument_Serif_ab7bf5, __EB_Garamond_d697db, __Syne_b55a8d, __GeistSans_8adcd2, ui-monospace, Inter
+**Font stack:** Outfit, Inter, Times New Roman
 
 | Level | Size | Usage |
 |-------|------|-------|
-| text-xs | 9px | Captions, metadata |
-| text-sm | 11px | Labels, secondary text |
-| text-base | 14px | Body text (default) |
-| text-lg | 16px | Subheadings, emphasis |
-| text-xl | 20px | Section headings |
-| text-2xl | 24px | Section headings |
-| text-3xl | 30px | Section headings |
-| text-4xl | 56px | Section headings |
-| text-9 | 84px | General use |
+| text-xs | 12px | Captions, metadata |
+| text-sm | 14px | Labels, secondary text |
+| text-base | 16px | Body text (default) |
+| text-lg | 18px | Subheadings, emphasis |
+| text-xl | 30px | Section headings |
+| text-2xl | 60px | Section headings |
+| text-3xl | 82px | Section headings |
 
-**Weight scale:** 400 · 500 · 600 · 700
-**Line heights:** 85.68px · 61.6px · 36px · 32px · 20px · 25.6px · 19.2px · 28px · 17.6px · 24.375px · 16px · 13.75px · 14.4px · 24px
+**Weight scale:** 400 · 600 · 700 · 800 · 900
+**Line heights:** 86.1px · 63px · 19.8px · 29.7px · 21.45px · 23.1px · 26.4px · 49.5px
 
 ## Spacing
 
 **Base unit:** 4px
 
-`space-1: 2px` · `space-2: 4px` · `space-3: 6px` · `space-4: 8px` · `space-5: 10px` · `space-6: 12px` · `space-7: 14px` · `space-8: 16px` · `space-9: 20px` · `space-10: 24px` · `space-11: 32px` · `space-12: 40px` · `space-13: 48px` · `space-14: 63px` · `space-15: 64px` · `space-16: 80px` · `space-17: 96px` · `space-18: 107px` · `space-19: 112px` · `space-20: 161px` · `space-21: 235px`
+`space-1: 8px` · `space-2: 11px` · `space-3: 14px` · `space-4: 15px` · `space-5: 18px` · `space-6: 20px` · `space-7: 24px` · `space-8: 28px` · `space-9: 30px` · `space-10: 34px` · `space-11: 36px` · `space-12: 38px` · `space-13: 68px` · `space-14: 110px` · `space-15: 120px` · `space-16: 133px`
 
 ## Shapes
 
-**Border radius:** `radius-sm: 4px 4px 0px 0px` · `radius-md: 6px` · `radius-lg: 8px` · `radius-xl: 12px` · `radius-full: 16px` · `radius-6: 22px 22px 0px 0px` · `radius-7: 26px` · `radius-8: 32px` · `radius-full: 9999px`
+**Border radius:** `radius-sm: 8px` · `radius-md: 18px` · `radius-full: 50%` · `radius-xl: 999px`
 
 ## Elevation
 
-- **shadow-sm:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px`
-- **shadow-md:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 1.5px 2.5px 0px inset, rgba(0, 0, 0, 0.05) 0px 2px 6px 0px`
-- **shadow-lg:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.35) 0px 1px 1.5px 0px inset, rgba(255, 255, 255, 0.1) 0px 0px 10px 0px inset, rgba(15, 23, 42, 0.25) 0px 4px 14px 0px`
-- **shadow-xl:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px`
-- **shadow-5:** `rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0.03) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px`
-- **shadow-6:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(24, 18, 30, 0.28) 0px 10px 34px -12px, rgba(255, 255, 255, 0.7) 0px -2px 40px -6px, rgba(255, 255, 255, 0.85) 0px 1px 0px 0px inset`
-- **shadow-7:** `rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04) 0px 0px 0px 1px, rgba(24, 18, 30, 0.18) 0px 10px 34px -8px`
-- **shadow-8:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px`
-- **shadow-9:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.28) 0px 18px 50px -18px`
-- **shadow-10:** `rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.22) 0px 20px 56px -28px, rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.55) 0px 0px 24px 2px inset`
-- **shadow-11:** `rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.35) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.5) 0px 0px 60px 8px inset, rgba(255, 255, 255, 0.45) 0px -30px 60px -30px inset`
+- **shadow-sm:** `rgba(53, 183, 238, 0.24) 0px 14px 36px 0px`
 
 ## Motion
 
 - **duration-fast:** `all`
 - **duration-fast:** `none`
-- **duration-fast:** `color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-fast:** `0.15s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-fast:** `opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-base:** `0.2s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-base:** `transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-base:** `0.2s`
-- **duration-base:** `color 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), fill 0.3s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-base:** `0.3s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-base:** `0.3s`
-- **duration-slow:** `opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1)`
-- **duration-slow:** `0.5s`
-- **duration-slow:** `140s linear infinite marquee`
+- **duration-base:** `0.25s`
+- **duration-slow:** `opacity 0.75s, transform 0.75s`
+- **duration-slow:** `opacity 0.75s 0.1s, transform 0.75s 0.1s`
 
 ## Components
 
-- **Buttons:** 37 detected
-- **Links:** 35 detected
-- **Navigation:** 6 elements
-- **Lists:** 9 detected
-- **Images:** 128 detected
+- **Buttons:** 6 detected
+- **Links:** 21 detected
+- **Inputs:** 4 detected
+- **Navigation:** 1 elements
+- **Lists:** 1 detected
+- **Forms:** 1 detected
+- **Images:** 19 detected
 
 ## Do's and Don'ts
 
@@ -115,14 +89,14 @@
 
 - Do not introduce colors outside the extracted palette.
 - Do not use arbitrary spacing values — stick to the scale.
-- Do not mix border-radius values. Pin to the detected set (4px 4px 0px 0px, 6px, 8px, 12px, 16px, 22px 22px 0px 0px, 26px, 32px, 9999px).
-- Do not use decorative shadows on data-dense layouts.
-- Do not hide critical status information behind interactions.
+- Do not mix border-radius values. Pin to the detected set (8px, 18px, 50%, 999px).
+- Do not use full-uppercase text for body or paragraph content.
+- Do not nest interactive elements (e.g. buttons inside links).
 - Do not ship components without defining hover, focus-visible, and disabled states.
 
 ## Writing Tone
 
-Efficient, data-forward, action-oriented. Labels over sentences.
+Concise, confident, implementation-focused. Avoid filler preambles.
 
 ## Authoring Workflow
 
@@ -159,11 +133,13 @@ Every component built against this system must:
 - Handle edge cases: empty state, overflow / truncation, maximum content length.
 - Include keyboard navigation (Tab, Enter, Escape, Arrow keys where applicable).
 - Document ARIA roles, labels, and live-region behavior where relevant.
-- Include known page component density: - **Buttons:** 37 detected
-- **Links:** 35 detected
-- **Navigation:** 6 elements
-- **Lists:** 9 detected
-- **Images:** 128 detected
+- Include known page component density: - **Buttons:** 6 detected
+- **Links:** 21 detected
+- **Inputs:** 4 detected
+- **Navigation:** 1 elements
+- **Lists:** 1 detected
+- **Forms:** 1 detected
+- **Images:** 19 detected
 
 ## Definition of Done
 

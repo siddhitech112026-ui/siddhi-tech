@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Timeline, Benefits, IndustryList, CTA } from "./Sections";
-import { ServiceArt } from "./Visuals";
+import { ServiceMedia as ServiceArt } from "./ServiceMedia";
 import { Prices } from "./Pricing";
 import { services } from "./catalogue";
 import { mission, vision, env, email, phone } from "./content";
@@ -122,7 +122,7 @@ export function Industries() {
         Every business has a different audience. Explore the services that fit
         the way yours works.
       </Intro>
-      <section className="wrap page-body">
+      <section className="wrap page-body industries-body">
         <IndustryList />
       </section>
       <CTA />
@@ -228,7 +228,7 @@ export function Legal({ privacy }) {
     ? [
         [
           "Information you share",
-          "The enquiry form asks for your name, email, service and project requirements. You may also share your business name, phone, industry, budget and timeline. Please leave sensitive personal information out of your enquiry.",
+          "The enquiry form asks for your name, contact details, service and project requirements. On the homepage you can give a phone number or email address. You may also share your business name, phone, industry, budget and timeline. Please leave sensitive personal information out of your enquiry.",
         ],
         [
           "How we use enquiries",

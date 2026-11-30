@@ -17,9 +17,7 @@ import {
 } from "lucide-react";
 import { industries, steps, benefits, faq } from "./content";
 import { services, packages } from "./catalogue";
-import BrandTransformationEngine from "./hero/BrandTransformationEngine";
-import { Showcase, ServiceArt } from "./Visuals";
-import { PricePreview } from "./Pricing";
+import { ServiceMedia } from "./ServiceMedia";
 const icons = [
   Store,
   Building2,
@@ -33,6 +31,7 @@ const icons = [
   Rocket,
 ];
 export function IndustryList({ marquee = false }) {
+  const [paused, setPaused] = useState(false);
   const items = industries.map(([name, description], i) => {
     const Icon = icons[i];
     return marquee ? (
@@ -53,9 +52,22 @@ export function IndustryList({ marquee = false }) {
   return marquee ? (
     <section className="marquee" aria-label="Industries served">
       <div className="marquee-caption">
-        Built for businesses across industries
+        Creative solutions for ambitious businesses.
+        <button
+          className="marquee-toggle"
+          onClick={() => setPaused(!paused)}
+          aria-label={
+            paused ? "Play industries marquee" : "Pause industries marquee"
+          }
+        >
+          {paused ? "Play" : "Pause"}
+        </button>
       </div>
-      <div className="belt" tabIndex="0">
+      <div
+        className="belt"
+        tabIndex="0"
+        style={paused ? { animationPlayState: "paused" } : undefined}
+      >
         <div>{items}</div>
         <div aria-hidden="true">{items}</div>
       </div>
@@ -69,7 +81,7 @@ export function ServiceCards() {
     <div className="service-grid">
       {services.map((s, i) => (
         <Link to={"/services/" + s.slug} className="service-card" key={s.slug}>
-          <ServiceArt index={i} />
+          <ServiceMedia index={i} />
           <div className="service-text">
             <small>{s.startingPrice}</small>
             <h3>{s.title}</h3>
@@ -83,7 +95,10 @@ export function ServiceCards() {
     </div>
   );
 }
-export function Timeline({ stages = ["Discuss", "Plan", "Design", "Develop", "Launch"], start = 1 }) {
+export function Timeline({
+  stages = ["Discuss", "Plan", "Design", "Develop", "Launch"],
+  start = 1,
+}) {
   return (
     <ol className="timeline" start={start}>
       {stages.map((name, i) => (
@@ -108,7 +123,7 @@ export function Benefits() {
     </div>
   );
 }
-function FAQ() {
+export function FAQ() {
   const [open, setOpen] = useState(-1);
   const [scope, animate] = useAnimate();
   function toggle(index) {
@@ -162,7 +177,7 @@ function FAQ() {
             >
               <div>
                 <p>
-                  {i === 1
+                  {q === "How much does a website cost?"
                     ? "Landing pages start at " +
                       packages.find((p) => p.slug === "landing-page")?.price +
                       ". "
@@ -200,89 +215,5 @@ export function CTA() {
         </div>
       </div>
     </section>
-  );
-}
-export function Home() {
-  return (
-    <>
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <small className="eyebrow">
-            <i />
-            Bengaluru · Technology × Design × Branding
-          </small>
-          <h1>
-            Building Digital
-            <br />
-            Experiences.
-            <br />
-            <em>
-              Creating Powerful
-              <br />
-              Brands.
-            </em>
-          </h1>
-          <p>
-            We help businesses establish a professional identity and a strong
-            digital presence through modern websites, impactful branding,
-            creative design, SEO and reliable ongoing support.
-          </p>
-          <div className="actions">
-            <Link to="/services" className="btn primary">
-              Explore Services
-            </Link>
-            <Link to="/contact" className="btn outline">
-              Start a Project
-            </Link>
-          </div>
-        </div>
-        <BrandTransformationEngine />
-      </section>
-      <IndustryList marquee />
-      <Showcase />
-      <section className="wrap section">
-        <small className="eyebrow">Our services</small>
-        <h2>
-          Everything you need to build
-          <br />a <em>stronger brand.</em>
-        </h2>
-        <ServiceCards />
-      </section>
-      <section className="soft">
-        <div className="wrap section">
-          <small className="eyebrow">Our process</small>
-          <h2>
-            From your first idea to
-            <br />
-            <em>your next milestone.</em>
-          </h2>
-          <Timeline />
-          <Link className="textlink" to="/process">
-            Explore our process
-          </Link>
-        </div>
-      </section>
-      <section className="wrap section">
-        <h2>
-          More than a website.
-          <br />
-          <em>A complete digital partner.</em>
-        </h2>
-        <Benefits />
-      </section>
-      <PricePreview />
-      <section className="wrap section">
-        <small className="eyebrow">Industries we serve</small>
-        <h2>
-          Built around <em>your business.</em>
-        </h2>
-        <IndustryList />
-        <Link to="/industries" className="textlink">
-          Explore industries
-        </Link>
-      </section>
-      <FAQ />
-      <CTA />
-    </>
   );
 }

@@ -48,7 +48,7 @@ export function metadata(path) {
     "Page not found";
   const title =
     path === "/"
-      ? "Siddhi Tech Solution | Digital Design & Technology Studio, Bengaluru"
+      ? "Siddhi Tech Solution | Beyond Digital · Bengaluru Creative Studio"
       : name + " | Siddhi Tech Solution";
   const desc =
     service?.description || descriptions[path] || descriptions["/404"];

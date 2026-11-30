@@ -1,4 +1,4 @@
-# Siddhi Tech Solution
+# Siddhi Tech Solution · Beyond Digital
 
 A static, multi-page studio website built with React, JavaScript, Vite, Tailwind CSS and React Router. All six service pages, the pricing catalogue and the remaining public routes have pre-rendered HTML. React adds navigation, comparisons, enquiry selection and interactive demonstrations in the browser.
 
@@ -24,18 +24,18 @@ The deployable site is in `dist/`. The intermediate server-rendering bundle in `
 
 | Change | Location |
 | --- | --- |
-| Colors, type families and shared shadows | `src/tokens.css` |
+| Colors, type families and shared shadows | `src/tokens.css`, `src/beyond.css` |
 | Responsive layout, navigation, forms and editorial sections | `src/style.css` |
 | Services, packages, monthly rates, individual services and combination kits | `src/catalogue.js` |
 | Industries, FAQs, workflows, mission and vision | `src/content.js` |
-| Interactive showcase and illustrations | `src/Visuals.jsx`, `src/visuals.css` |
+| Interactive showcase and illustrations | `src/Beyond.jsx`, `src/ServiceMedia.jsx`, `public/beyond/` |
 | Pricing presentation and comparison | `src/Pricing.jsx`, `src/pricing.css` |
 | Studio, process, industries, legal pages and service detail layout | `src/Pages.jsx` |
 | Route titles, descriptions and structured data | `src/meta.js` |
 
 Change the numeric rupee amount, billing type, price qualifier or features in the catalogue. The presenter formats amounts using Indian grouping. A null amount can represent a quote or a pending price according to its price type. Preserve each entry's slug so existing enquiry URLs continue working. The 10-post package retains both conflicting source figures internally.
 
-To add a service, add catalogue entries and a service record with a unique slug, headline, description, capabilities and starting-price entry. Supply the matching miniature illustration in the service artwork list. Navigation, service routes, metadata, the pricing selector and the generated pages read these records. Extend the integration tests if the new category introduces a new interaction.
+To add a service, add catalogue entries and a service record with a unique slug, headline, description, capabilities and starting-price entry. Add its full and small WebP plates to the service media list in the same order. Navigation, service routes, metadata, the pricing selector and the generated pages read these records. Extend the integration tests if the new category introduces a new interaction.
 
 The client portfolio and public brochure require owner approval. For a future portfolio, obtain the client's permission, approved images, descriptions, attribution and accessibility text. Add the route, metadata and navigation only when the page contains approved work. Enable the optional PDF download only after the owner resolves the price discrepancy and approves the downloadable file.
 
@@ -43,7 +43,7 @@ The supplied logo, brochures and inspector files are preserved in `siddhi-tech/`
 
 ## Homepage transformation artwork
 
-See the [animation and asset guide](docs/brand-transformation/README.md) for phase timing, controls, brand assets, responsive composition and visual review files.
+The hero uses local landscape and portrait videos. Replace the WebM and MP4 pairs and the poster together. The showroom reads service imagery from `src/ServiceMedia.jsx`. Edit the ordered `story` entries in `src/Beyond.jsx` with their corresponding numbered desktop and mobile images. See the [production guide](docs/MEDIA_PRODUCTION_GUIDE.md) and [motion guide](docs/ANIMATION_GUIDE.md).
 
 ## Enquiries and optional integrations
 
@@ -76,7 +76,7 @@ npm run test:unit
 npm run test:e2e
 ```
 
-The browser suite serves the production output on localhost port 4173. It uses system Google Chrome when available. On another workstation run `npx playwright install chromium`, or set `CHROME_PATH` to a compatible browser executable. The suite exercises the production configuration with optional integrations unset. Vitest and React Testing Library supply controlled fetch responses for enquiry failures, retries and confirmations. No real business enquiries are sent. See [QA results](docs/QA.md).
+The browser suite serves the production output on localhost port 4173. It uses system Google Chrome when available. On another workstation run `npx playwright install chromium`, or set `CHROME_PATH` to a compatible browser executable. The suite exercises the production configuration with optional integrations unset. Vitest and React Testing Library supply controlled fetch responses for enquiry failures, retries and confirmations. No real business enquiries are sent. See [QA results](docs/QA_REPORT.md).
 
 ## Deploy
 
@@ -87,4 +87,4 @@ The browser suite serves the production output on localhost port 4173. It uses s
 5. Enable the provider's HTTPS certificate and redirect HTTP to HTTPS. The supplied `_headers` file sets immutable caching for hashed assets and browser security headers. On other hosts configure equivalent response headers and short-lived HTML caching.
 6. Verify direct service URLs, the unknown-route response status, canonical origin, sitemap, configured contact alternatives and an authorized mailbox delivery. Submit the generated sitemap in the verified Search Console property.
 
-[Reference audit](docs/REFERENCE_ANALYSIS.md) · [Design system](DESIGN.md) · [Implementation guide](SKILL.md)
+[Reference audit](docs/VISIONIX_REFERENCE_ANALYSIS.md) · [Design system](docs/SIDDHI_TECH_DESIGN.md) · [Implementation guide](docs/SIDDHI_TECH_SKILL.md)

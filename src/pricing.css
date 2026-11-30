@@ -2,7 +2,7 @@
 .pc-preview,
 .pc-section {
   color: var(--color-text-primary, #11112b);
-  font-family: Inter, "Geist Sans", Arial, sans-serif;
+  font-family: var(--body);
 }
 .pc-page,
 .pc-preview {
@@ -33,7 +33,7 @@
 .pc-preview-head h2,
 .pc-card h3 {
   margin: 0;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.036em;
 }
@@ -141,10 +141,7 @@
   margin: 16px 0 20px;
 }
 .pc-price {
-  font:
-    500 clamp(1.6rem, 2.7vw, 2.3rem)/1.15 "Geist Sans",
-    Inter,
-    sans-serif;
+  font: 500 clamp(1.6rem, 2.7vw, 2.3rem)/1.15 var(--font-display);
   letter-spacing: -0.06em;
   overflow-wrap: anywhere;
 }
@@ -229,10 +226,7 @@
 }
 .pc-table-area caption {
   text-align: left;
-  font:
-    400 1.9rem/1.2 "Instrument Serif",
-    Georgia,
-    serif;
+  font: 400 1.9rem/1.2 var(--font-display);
   letter-spacing: -0.025em;
   padding: 20px 0;
 }

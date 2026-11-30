@@ -1,136 +1,76 @@
 import { test, expect } from "@playwright/test";
-test("complete brand board on desktop and mobile", async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    const board = page.getByRole("region", {
-      name: "Interactive Brand Transformation Engine",
-    });
-    await board.scrollIntoViewIfNeeded();
-    await expect(board.getByRole("heading")).toHaveText(
-      "Complete digital brand",
-    );
-    await board.screenshot({
-      path: "docs/brand-transformation/board-" + width + ".png",
-    });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page
-      .locator(".hero")
-      .screenshot({ path: "docs/brand-transformation/hero-" + width + ".png" });
-  }
-});
-const region = (page) =>
-  page.getByRole("region", { name: "Interactive Brand Transformation Engine" });
-test("all six stages can be inspected in either direction, with stable geometry", async ({
+
+test("scrolling selects each brand chapter in either direction", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const board = region(page);
-  await expect(board).toHaveAttribute("data-ready", "true");
-  const initial = await board.boundingBox();
-  for (const i of [2, 0, 1, 3, 4, 5]) {
-    const button = board.getByRole("group").getByRole("button").nth(i);
-    await button.focus();
-    await page.keyboard.press("Enter");
-    await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(board).toHaveAttribute("data-playback", "paused");
-    expect((await board.boundingBox()).height).toBe(initial.height);
-    await board.screenshot({
-      path: "docs/brand-transformation/phase-" + (i + 1) + ".png",
-    });
-  }
-  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    await board.scrollIntoViewIfNeeded();
-    const bounds = await board.boundingBox();
-    const selectors = board.getByRole("group").getByRole("button");
-    for (const button of await selectors.all()) {
-      const b = await button.boundingBox();
-      expect(b.x).toBeGreaterThanOrEqual(bounds.x);
-      expect(b.x + b.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
-    }
-    expect(
-      await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth <=
-          document.documentElement.clientWidth + 1,
-      ),
-      "viewport " + width,
-    ).toBe(true);
-  }
-});
-test("playback follows visibility and deliberate user actions", async ({
-  page,
-}) => {
-  const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const board = region(page);
-  await expect(board).toHaveAttribute("data-playback", "playing");
-  await board.getByRole("button", { name: "Pause transformation" }).click();
-  const saved = () =>
-    board
-      .locator(".bt-track i")
-      .evaluateAll((nodes) => nodes.map((n) => n.style.transform));
-  const values = await saved();
-  await page.waitForTimeout(150);
-  expect(await saved()).toEqual(values);
-  await page.locator("footer").scrollIntoViewIfNeeded();
-  await board.scrollIntoViewIfNeeded();
-  await expect(board).toHaveAttribute("data-playback", "paused");
-  await board.getByRole("button", { name: "Play transformation" }).click();
-  await page.locator("footer").scrollIntoViewIfNeeded();
-  await expect(board).toHaveAttribute("data-playback", "paused");
-  await board.scrollIntoViewIfNeeded();
-  await expect(board).toHaveAttribute("data-playback", "playing");
-  await page.evaluate(() => {
-    Object.defineProperty(document, "hidden", {
-      configurable: true,
-      value: true,
-    });
-    document.dispatchEvent(new Event("visibilitychange"));
-  });
-  await expect(board).toHaveAttribute("data-playback", "paused");
-  await page.evaluate(() => {
-    delete document.hidden;
-    document.dispatchEvent(new Event("visibilitychange"));
-  });
-  await expect(board).toHaveAttribute("data-playback", "playing");
-  await board.locator(".bt-stage").hover({ position: { x: 20, y: 20 } });
-  await expect
-    .poll(() => board.evaluate((el) => el.style.getPropertyValue("--bt-rx")))
-    .not.toBe("");
-  await page.mouse.move(0, 0);
-  await expect
-    .poll(() => board.evaluate((el) => el.style.getPropertyValue("--bt-rx")))
-    .toBe("");
-  await board.getByRole("button", { name: "Restart transformation" }).click();
-  await expect(board.getByRole("heading")).toHaveText("The first idea");
-  for (const title of [
-    "Brand identity",
-    "Digital experience",
-    "Creative campaign",
-    "Visibility & care",
-    "Complete digital brand",
-    "The first idea",
-  ]) {
-    await expect(board.getByRole("heading")).toHaveText(title, {
-      timeout: 6500,
-    });
+  const chapters = page.locator(".story-chapter");
+  await expect(chapters).toHaveCount(6);
+  for (const i of [0, 2, 5, 3, 1]) {
+    await chapters
+      .nth(i)
+      .evaluate((el) =>
+        el.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+    await expect(page.locator(".story-stage .active img")).toHaveAttribute(
+      "src",
+      "/beyond/stage-" + (i + 1) + ".webp",
+    );
   }
+});
+
+test("mobile chapters show their illustrations and reduced motion leaves the film paused", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "Play showreel" }),
+  ).toBeVisible();
+  expect(await page.locator(".cinema video").evaluate((el) => el.paused)).toBe(
+    true,
+  );
+  const images = page.locator(".story-mobile");
+  await expect(images).toHaveCount(6);
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
+
+test("showreel pauses on command and offscreen", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const pause = page.getByRole("button", { name: "Pause showreel" });
+  const play = page.getByRole("button", { name: "Play showreel" });
+  await pause.click();
+  await expect(play).toBeVisible();
+  await play.click();
+  await expect(pause).toBeVisible();
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => page.locator(".cinema video").evaluate((el) => el.paused))
+    .toBe(true);
+});
+
+test("hero keeps its studio poster and enquiry link if the reel cannot load", async ({
+  page,
+}) => {
+  await page.route("**/hero-showreel*", (route) => route.abort());
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const poster = page.locator(".cinema-poster img");
+  await expect
+    .poll(() => poster.evaluate((img) => img.complete && img.naturalWidth > 0))
+    .toBe(true);
+  await expect(page.locator(".cinema video")).not.toHaveClass(/ready/);
   await page
-    .locator(".hero-copy")
-    .getByRole("link", { name: "Explore Services" })
+    .locator(".cinema")
+    .getByRole("link", { name: "Start Your Project" })
     .click();
-  await expect(board).toHaveCount(0);
-  await page.goBack();
-  await expect(board).toHaveCount(1);
-  await expect(board).toHaveAttribute("data-playback", "playing");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(board.getByRole("heading")).toHaveText("Complete digital brand");
-  await expect(board).toHaveAttribute("data-playback", "paused");
-  expect(errors).toEqual([]);
+  await expect(page).toHaveURL(/contact\/?$/);
 });

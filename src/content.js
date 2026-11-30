@@ -92,6 +92,11 @@ export const benefits = [
   ],
 ];
 export const faq = [
+  ['What benefit will a website provide to my business?', 'A clear website helps interested customers discover your services, understand your offer and contact you. It gives your business a consistent place to present information.'],
+  ['Why should I invest in branding and digital marketing?', 'A recognizable identity and consistent creative materials help people remember your business across websites, social media and printed communications.'],
+  ['I already have Instagram and WhatsApp. Do I still need a website?', 'A website brings your services, business information and enquiry options together. It can complement your social profiles and give customers a useful destination from search.'],
+  ['How can I trust Siddhi Tech with my project?', 'Your proposal explains the scope, deliverables, pricing, revisions and timeline. Design approvals and direct communication keep decisions clear throughout the work.'],
+  ['Can you guarantee Google rankings or new customers?', 'SEO and creative marketing can support discoverability and engagement. Specific rankings, enquiries and sales depend on many factors and cannot be guaranteed.'],
   [
     "What services does Siddhi Tech provide?",
     "Website development, branding, graphic design, social media design and handling, promotional design, SEO and website maintenance.",

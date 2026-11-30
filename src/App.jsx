@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { Home } from "./Sections";
+import Home from "./Beyond";
 import { Pricing } from "./Pricing";
 import { services } from "./catalogue";
 import { lazy, Suspense, Component } from "react";
@@ -23,7 +23,7 @@ const lazyPages = Object.fromEntries(
     lazy(() => import("./Pages").then((module) => ({ default: module[name] }))),
   ]),
 );
-const lazyContact = lazy(() => import("./Contact"));
+import ContactPage from "./Contact";
 class PageBoundary extends Component {
   state = { error: false };
   static getDerivedStateFromError() {
@@ -58,11 +58,52 @@ function Logo() {
     </Link>
   );
 }
+function ServicesMenu() {
+  const disclosure = useRef(null);
+  const summary = useRef(null);
+  return (
+    <details
+      className="services-disclosure"
+      ref={disclosure}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          disclosure.current.open = false;
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          disclosure.current.open = false;
+          summary.current.focus();
+        }
+      }}
+    >
+      <summary ref={summary}>Services</summary>
+      <div
+        onClick={() => {
+          disclosure.current.open = false;
+        }}
+      >
+        <Link to="/services">All services</Link>
+        {services.map((s) => (
+          <Link key={s.slug} to={"/services/" + s.slug}>
+            {s.title}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
 function Header() {
   const [open, setOpen] = useState(false),
     dialog = useRef(),
     button = useRef();
   const { pathname, search } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 80);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   useEffect(() => setOpen(false), [pathname, search]);
   useEffect(() => {
     const d = dialog.current;
@@ -78,26 +119,39 @@ function Header() {
   }, [open]);
   return (
     <>
-      <header className="top">
+      <header
+        className={
+          "top" +
+          (pathname === "/" ? " top-home" : "") +
+          (pathname === "/" && !scrolled ? " top-cinema" : "")
+        }
+      >
         <div className="wrap top-inner">
           <Logo />
           <nav aria-label="Main navigation">
             {[
+              ["/", "Home"],
+              ["/about", "About"],
               ["/services", "Services"],
               ["/pricing", "Pricing"],
-              ["/about", "About"],
-            ].map(([url, n]) => (
-              <Link
-                aria-current={pathname === url ? "page" : undefined}
-                key={url}
-                to={url}
-              >
-                {n}
-              </Link>
-            ))}
+              ["/industries", "Industries"],
+              ["/process", "Our Process"],
+            ].map(([url, n]) =>
+              url === "/services" ? (
+                <ServicesMenu key={url} />
+              ) : (
+                <Link
+                  aria-current={pathname === url ? "page" : undefined}
+                  key={url}
+                  to={url}
+                >
+                  {n}
+                </Link>
+              ),
+            )}
           </nav>
           <Link className="btn primary head-cta" to="/contact">
-            Enquire now
+            Let's Talk ↗
           </Link>
           <button
             ref={button}
@@ -347,7 +401,7 @@ function Effects() {
   }, [pathname]);
   return null;
 }
-export default function App({ pages = lazyPages, Contact = lazyContact }) {
+export default function App({ pages = lazyPages, Contact = ContactPage }) {
   const { pathname, search } = useLocation();
   const { About, Industries, Services, Detail, Process, Legal, Missing } =
     pages;

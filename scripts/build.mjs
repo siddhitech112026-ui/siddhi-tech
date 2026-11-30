@@ -7,7 +7,7 @@ const template = await fs.readFile("dist/index.html", "utf8");
 const assets = await fs.readdir("dist/assets");
 const fontPreloads = assets
   .filter((name) =>
-    /^instrument-serif-latin-400-(italic|normal)-.*\.woff2$/.test(name),
+    /^outfit-latin-700-normal-.*\.woff2$/.test(name),
   )
   .map(
     (name) =>
@@ -53,7 +53,7 @@ for (const route of paths) {
     m.url && '<link rel="canonical" href="' + escape(m.url) + '">',
     m.url &&
       '<meta property="og:image" content="' +
-        escape(new URL("/violet-form.webp", m.url).href) +
+        escape(new URL("/beyond/hero-poster.webp", m.url).href) +
         '">',
     env.VITE_SEARCH_CONSOLE_VERIFICATION &&
       '<meta name="google-site-verification" content="' +

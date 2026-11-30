@@ -77,15 +77,17 @@ test("keyboard menu, navigation, showcase and FAQ", async ({ page }) => {
       .click();
     await expect(page).toHaveURL(/about$/);
     await page.goto("/");
-    const tab = page.getByRole("tab", { name: "Website Experience" });
+    const tab = page.getByRole("tab").first();
     await tab.focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(
-      page.getByRole("tab", { name: "Brand Identity" }),
-    ).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press(width < 700 ? "ArrowRight" : "ArrowDown");
+    await expect(page.getByRole("tab").nth(1)).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     await tab.click();
-    await page.getByRole("button", { name: "Mobile preview" }).click();
-    await expect(page.locator(".st-phone")).toBeVisible();
+    await expect(page.getByRole("tabpanel")).toContainText(
+      "Website Development",
+    );
     const faq = page.getByRole("button", {
       name: "How much does a website cost?",
     });
@@ -147,4 +149,37 @@ test("motion, static HTML and reduced motion", async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
   expect(errors).toEqual([]);
+});
+
+test("both workflows, industry rows and desktop services navigation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const workflow = page.getByRole("group", { name: "Choose a workflow" });
+  await workflow.getByRole("button", { name: "Branding & marketing" }).click();
+  await expect(page.locator(".timeline h3")).toHaveText([
+    "Discuss",
+    "Plan",
+    "Design",
+    "Review",
+    "Deliver",
+  ]);
+  await workflow.getByRole("button", { name: "Website development" }).click();
+  await expect(page.locator(".timeline h3")).toHaveText([
+    "Discuss",
+    "Plan",
+    "Design",
+    "Develop",
+    "Launch",
+  ]);
+  await page.locator(".services-disclosure summary").click();
+  await page
+    .locator(".services-disclosure")
+    .getByRole("link", { name: "All services" })
+    .click();
+  await expect(page).toHaveURL(/\/services\/?$/);
+  await page.goto("/industries");
+  await expect(page.locator(".industry-grid article")).toHaveCount(10);
+  await expect(page.locator(".industry-grid a")).toHaveCount(0);
 });

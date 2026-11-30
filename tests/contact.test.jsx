@@ -80,3 +80,24 @@ describe("enquiries", () => {
     expect(pending[0].amount).toBeNull();
   });
 });
+
+it("accepts a phone-only homepage enquiry and omits detail-page fields", () => {
+  render(
+    <MemoryRouter>
+      <Contact compact />
+    </MemoryRouter>,
+  );
+  const form = screen.getByRole("button", { name: "Send enquiry" }).form;
+  fireEvent.change(form.elements.name, { target: { value: "Test visitor" } });
+  fireEvent.change(form.elements.service, {
+    target: { value: "website-development" },
+  });
+  fireEvent.change(form.elements.message, {
+    target: { value: "I would like a website." },
+  });
+  fireEvent.click(form.elements.consent);
+  expect(form.checkValidity()).toBe(false);
+  fireEvent.change(form.elements.phone, { target: { value: "5550100" } });
+  expect(form.checkValidity()).toBe(true);
+  expect(form.elements.budget).toBeUndefined();
+});

@@ -955,11 +955,3 @@ select:user-invalid {
   }
 }
 
-.process-foundation .timeline { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.process-paths { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,64px); }
-.process-paths h2 { font-size:clamp(2.2rem,3.5vw,3.5rem); }
-.process-paths .timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
-@media(max-width:700px){
-  .process-paths {grid-template-columns:1fr;gap:0}
-  .process-foundation .timeline {grid-template-columns:1fr}
-}
