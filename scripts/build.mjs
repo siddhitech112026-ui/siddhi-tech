@@ -55,10 +55,6 @@ for (const route of paths) {
       '<meta property="og:image" content="' +
         escape(new URL("/beyond/hero-poster.webp", m.url).href) +
         '">',
-    env.VITE_SEARCH_CONSOLE_VERIFICATION &&
-      '<meta name="google-site-verification" content="' +
-        escape(env.VITE_SEARCH_CONSOLE_VERIFICATION) +
-        '">',
   ]
     .filter(Boolean)
     .join("");

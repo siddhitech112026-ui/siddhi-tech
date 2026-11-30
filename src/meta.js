@@ -10,6 +10,7 @@ export const navigation = [
   ["/contact", "Contact"],
 ];
 const descriptions = {
+  "/ui-demo": "Interactive UI component examples.",
   "/": "Siddhi Tech Solution is a Bengaluru studio for website development, brand identity, digital design, SEO and ongoing website support.",
   "/about":
     "Meet the Bengaluru design and technology studio helping businesses develop a consistent professional identity.",
@@ -24,7 +25,7 @@ const descriptions = {
   "/contact":
     "Discuss your business goals, select a service and prepare a project enquiry for Siddhi Tech Solution.",
   "/privacy-policy":
-    "Read how the Siddhi Tech studio enquiry form and optional analytics handle information.",
+    "Read how the Siddhi Tech studio enquiry form handles information.",
   "/terms-and-conditions":
     "Review draft project terms covering scope, payment, revisions, rights, delivery and support.",
   "/404":
@@ -64,7 +65,7 @@ export function metadata(path) {
     title,
     desc,
     url,
-    missing: !known || path === "/404",
+    missing: !known || path === "/404" || path === "/ui-demo",
     schema: {
       "@context": "https://schema.org",
       ...(service

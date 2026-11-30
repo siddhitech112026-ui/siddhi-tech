@@ -56,17 +56,12 @@ Copy `.env.example` to `.env.local` for local configuration or set the same vari
 | VITE_BUSINESS_PHONE | Published telephone and tap-to-call link |
 | VITE_WHATSAPP_NUMBER | International number including country code |
 | VITE_SITE_URL | Final HTTPS site origin for canonicals, sharing URLs, robots and sitemap |
-| VITE_CALENDLY_URL | Approved HTTPS appointment booking URL |
-| VITE_GOOGLE_ANALYTICS_ID | Optional GA4 measurement ID beginning with G- |
-| VITE_SEARCH_CONSOLE_VERIFICATION | Google Search Console HTML verification token |
 | VITE_SOCIAL_URL | Approved studio social profile |
 | VITE_APPROVED_BROCHURE_URL | Owner-approved public HTTPS PDF location |
 
 Create a public access key for the receiving mailbox through Web3Forms. Configure the provider's available spam protection and allowed domains. The form includes a honeypot, browser field validation and a duplicate-submit guard. It sends JSON to the provider's public submission endpoint. The confirmation requires a successful HTTP response and a positive provider acknowledgement. A failed response preserves entered values for retry. Without a key the contact page explains the unavailable state and displays any other configured contact channels.
 
 Package CTAs use a service and package slug, for example `/contact?service=website-development&package=business-website`. The form checks the package belongs to the selected service. WhatsApp links contain only catalogue information unless the visitor adds information in WhatsApp. Confirm mailbox delivery and WhatsApp destination with an authorized test before enabling live enquiries.
-
-GA4 loads only when configured and the visitor opts in. The footer allows preference changes. The choice is stored locally. Only route paths are used in explicit page views. Disable enhanced-measurement history and form interaction tracking in the GA4 property to avoid automatic collection outside these explicit events. Review the legal drafts against the owner's actual processing and retention practices.
 
 ## Verification
 

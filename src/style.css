@@ -625,8 +625,7 @@ textarea {
   margin-top: 4px;
 }
 .check a,
-.contact-links a,
-.analytics button {
+.contact-links a {
   text-decoration: underline;
 }
 .contact-links {

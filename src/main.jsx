@@ -12,7 +12,7 @@ import App from "./App";
 async function start() {
   const root = document.getElementById("root");
   const path = location.pathname.replace(/\/+$/, "") || "/";
-  const pages = ["/", "/contact", "/pricing"].includes(path)
+  const pages = ["/", "/contact", "/pricing", "/ui-demo"].includes(path)
     ? undefined
     : await import("./Pages");
   const app = (

@@ -1,13 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, lazy, Suspense, Component } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Home from "./Beyond";
 import { Pricing } from "./Pricing";
 import { services } from "./catalogue";
-import { lazy, Suspense, Component } from "react";
 import { ContactLinks } from "./ContactLinks";
 import { env, safeUrl } from "./content";
 import { navigation, metadata } from "./meta";
+import ContactPage from "./Contact";
+const ComponentDemos = lazy(() => import("./components/ComponentDemos"));
 const pageNames = [
   "About",
   "Industries",
@@ -23,7 +24,6 @@ const lazyPages = Object.fromEntries(
     lazy(() => import("./Pages").then((module) => ({ default: module[name] }))),
   ]),
 );
-import ContactPage from "./Contact";
 class PageBoundary extends Component {
   state = { error: false };
   static getDerivedStateFromError() {
@@ -222,60 +222,6 @@ function Header() {
     </>
   );
 }
-function Analytics() {
-  const [choice, setChoice] = useState(""),
-    { pathname } = useLocation();
-  const id = env.VITE_GOOGLE_ANALYTICS_ID;
-  useEffect(() => {
-    try {
-      setChoice(localStorage.getItem("studio-analytics") || "");
-    } catch {}
-  }, []);
-  useEffect(() => {
-    if (!/^G-[A-Z0-9]+$/.test(id || "")) return;
-    window["ga-disable-" + id] = choice !== "yes";
-    if (choice !== "yes") return;
-    if (!document.getElementById("studio-analytics")) {
-      const s = document.createElement("script");
-      s.id = "studio-analytics";
-      s.async = true;
-      s.src =
-        "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-      document.head.append(s);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () {
-        window.dataLayer.push(arguments);
-      };
-      window.gtag("js", new Date());
-      window.gtag("config", id, { send_page_view: false });
-    }
-    window.gtag("event", "page_view", {
-      page_location: location.origin + pathname,
-      page_title: metadata(pathname).title,
-      page_referrer: "",
-    });
-  }, [choice, id, pathname]);
-  function choose(v) {
-    setChoice(v);
-    try {
-      localStorage.setItem("studio-analytics", v);
-    } catch {}
-  }
-  if (!/^G-[A-Z0-9]+$/.test(id || "")) return null;
-  return (
-    <div className="analytics">
-      {choice ? (
-        <button onClick={() => choose("")}>Analytics preferences</button>
-      ) : (
-        <>
-          Allow optional page-view analytics?{" "}
-          <button onClick={() => choose("yes")}>Allow</button>{" "}
-          <button onClick={() => choose("no")}>Decline</button>
-        </>
-      )}
-    </div>
-  );
-}
 function Footer() {
   return (
     <footer className="wrap">
@@ -317,7 +263,6 @@ function Footer() {
           <a href={safeUrl(env.VITE_APPROVED_BROCHURE_URL)}>Studio brochure</a>
         )}
       </div>
-      <Analytics />
     </footer>
   );
 }
@@ -423,6 +368,7 @@ export default function App({ pages = lazyPages, Contact = ContactPage }) {
           >
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/ui-demo" element={<ComponentDemos />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
               {services.map((s) => (

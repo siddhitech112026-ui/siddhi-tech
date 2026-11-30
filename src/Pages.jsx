@@ -242,9 +242,7 @@ export function Legal({ privacy }) {
         ],
         [
           "Analytics",
-          env.VITE_GOOGLE_ANALYTICS_ID
-            ? "Optional Google Analytics measures page visits if you accept analytics. You can change your choice in the footer. Form fields and enquiry query parameters are excluded from page-view events."
-            : "Analytics tracking is currently disabled.",
+          "This website does not use tracking cookies or third-party analytics.",
         ],
         [
           "External services",
