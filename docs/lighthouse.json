@@ -2,7 +2,7 @@
   "version": "13.6.0",
   "formFactor": "mobile",
   "categories": {
-    "performance": 90,
+    "performance": 92,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
@@ -11,6 +11,6 @@
     "first-contentful-paint": "0.8 s",
     "largest-contentful-paint": "3.4 s",
     "cumulative-layout-shift": "0",
-    "total-blocking-time": "160 ms"
+    "total-blocking-time": "0 ms"
   }
 }

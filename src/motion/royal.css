@@ -1,0 +1,264 @@
+:root {
+  --motion-instant: 100ms;
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-medium: 350ms;
+  --motion-reveal: 500ms;
+  --motion-cinematic: 650ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-stagger: 50ms;
+}
+.sharing-service .detail-intro .service-media {
+  view-transition-name: var(--shared-image);
+}
+.sharing-service::view-transition-group(*) {
+  animation-duration: var(--motion-medium);
+  animation-timing-function: var(--ease-enter);
+}
+.sharing-service::view-transition-old(root),
+.sharing-service::view-transition-new(root) {
+  animation: none;
+}
+[data-offscreen].belt,
+[data-motion-paused] .belt {
+  animation-play-state: paused !important;
+}
+@keyframes royal-enter {
+  from {
+    opacity: 0.45;
+    translate: 0 12px;
+  }
+}
+@keyframes royal-fade {
+  from {
+    opacity: 0.72;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="full"] .motion-enter {
+    animation: royal-enter var(--motion-reveal) var(--ease-enter) backwards;
+  }
+  [data-motion="full"]
+    :is(.service-card, .pc-card, .timeline li):nth-child(3n + 2).motion-enter {
+    animation-delay: var(--motion-stagger);
+  }
+  [data-motion="full"]
+    :is(.service-card, .pc-card, .timeline li):nth-child(3n).motion-enter {
+    animation-delay: calc(2 * var(--motion-stagger));
+  }
+  [data-motion="light"] .motion-enter,
+  .pc-nav + .pc-section,
+  .room-caption {
+    animation: royal-fade var(--motion-normal) var(--ease-enter);
+  }
+  :is(.btn, .menubtn, .pc-enquire, button):active {
+    scale: 0.97;
+  }
+  :is(.btn, .menubtn, .pc-enquire, button) {
+    transition-property:
+      background-color, color, border-color, box-shadow, scale;
+    transition-duration: var(--motion-fast);
+  }
+  .btn svg,
+  .textlink svg {
+    transition: translate var(--motion-normal) var(--ease-enter);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.btn, .textlink):hover svg {
+      translate: 2px -2px;
+    }
+    .btn.outline,
+    .cinema .primary {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .btn.outline::before,
+    .cinema .primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: currentColor;
+      opacity: 0.12;
+      transform: translateX(-103%);
+      transition: transform var(--motion-medium) var(--ease-enter);
+    }
+    .btn.outline:hover::before {
+      transform: translateX(0);
+    }
+    .cinema .primary::before {
+      background: linear-gradient(100deg, transparent, #fff, transparent);
+    }
+    .cinema .primary:hover::before {
+      transform: translateX(103%);
+    }
+    .top nav > a,
+    .textlink {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-position: left bottom;
+      background-repeat: no-repeat;
+      background-size: 0 1px;
+      transition: background-size var(--motion-fast);
+    }
+    .top nav > a:hover,
+    .textlink:hover {
+      background-size: 100% 1px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-new(*),
+  ::view-transition-old(*) {
+    animation-duration: 0s !important;
+  }
+}
+[data-motion="light"] .story-layout {
+  grid-template-columns: 1fr;
+}
+[data-motion="light"] .story-stage {
+  display: none;
+}
+[data-motion="light"] .story-mobile {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+[data-motion="light"] .story-chapter {
+  min-height: 0;
+  padding: 30px 0;
+}
+[data-motion="light"] .service-card:hover .service-media {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="full"] .service-card:hover .service-media {
+    transform: scale(1.04);
+    transition-duration: var(--motion-medium);
+  }
+  .pc-card,
+  form :is(input, textarea, select),
+  .pc-nav a {
+    transition:
+      border-color var(--motion-fast),
+      background-color var(--motion-fast),
+      color var(--motion-fast);
+  }
+  [data-motion="full"] .pc-card:hover {
+    border-color: #a78bfa;
+  }
+  .contact-page [role="alert"],
+  .contact-page div[role="status"] {
+    animation: royal-fade var(--motion-normal) var(--ease-enter);
+  }
+  @supports (animation-timeline: view()) {
+    [data-motion="full"] .beyond-about > img {
+      animation: royal-drift linear both;
+      animation-timeline: view();
+    }
+    @keyframes royal-drift {
+      from {
+        translate: 0 8px;
+      }
+      to {
+        translate: 0 -8px;
+      }
+    }
+  }
+}
+.contact-page button[aria-busy="true"]::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-page button[aria-busy="true"]::before {
+    animation: royal-spin 0.8s linear infinite;
+  }
+  @keyframes royal-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+}
+[data-motion] main > :is(.page-intro, .pc-page-intro, .contact-page) {
+  animation: none;
+}
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  .story-layout {
+    grid-template-columns: 1fr;
+  }
+  .story-stage {
+    display: none;
+  }
+  .story-mobile {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  .story-chapter {
+    min-height: 0;
+    padding: 30px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="full"] .service-card.motion-enter .media-ready {
+    animation: royal-image var(--motion-cinematic) var(--ease-enter);
+  }
+  @keyframes royal-image {
+    from {
+      opacity: 0.7;
+      scale: 1.035;
+    }
+  }
+  .pc-nav a {
+    transition-duration: var(--motion-normal);
+  }
+  .cta-arrow,
+  .service-text svg {
+    transition: translate var(--motion-normal) var(--ease-enter);
+  }
+  [data-motion="full"]
+    :is(.btn:hover .cta-arrow, .service-card:hover .service-text svg) {
+    translate: 3px -3px;
+  }
+  [data-motion="full"] .pc-card {
+    transition:
+      transform var(--motion-normal) var(--ease-enter),
+      border-color var(--motion-normal);
+  }
+  [data-motion="full"] .pc-card:hover {
+    transform: translateY(-2px);
+  }
+  [data-motion="full"] .timeline li.motion-enter {
+    position: relative;
+  }
+  [data-motion="full"] .timeline li.motion-enter::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--color-border-strong);
+    transform-origin: left;
+    animation: royal-rule var(--motion-reveal) var(--ease-enter);
+  }
+  @keyframes royal-rule {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+.analytics-settings { position: relative; max-width: 1200px; margin: 0 auto; padding: 12px 24px 24px; }
+.analytics-settings button { font: inherit; cursor: pointer; }
+.analytics-choice { padding: 16px; margin-top: 8px; border: 1px solid #d4cdea; border-radius: 12px; max-width: 440px; }
+.analytics-choice button { padding: 8px 12px; border-radius: 8px; }

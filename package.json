@@ -10,7 +10,8 @@
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "audit:mobile": "node scripts/audit.mjs"
+    "audit:mobile": "node scripts/audit.mjs",
+    "validate:seo": "node scripts/validate-seo.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "^5.2.0",

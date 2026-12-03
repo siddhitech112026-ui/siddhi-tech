@@ -94,6 +94,16 @@ export function Detail({ service: s }) {
           </ul>
         </section>
         <Prices service={s.slug} />
+        <section className="section" aria-labelledby="related-services">
+          <h2 id="related-services">Related services</h2>
+          <p>Build a consistent presence with complementary services from our Bengaluru studio.</p>
+          <ul>
+            {services.filter((item) => item.slug !== s.slug).slice(0, 3).map((item) => (
+              <li key={item.slug}><Link to={"/services/" + item.slug}>{item.title}</Link></li>
+            ))}
+          </ul>
+          <Link to="/pricing">Explore all service pricing</Link>
+        </section>
         <ContactLinks
           message={
             "Hello Siddhi Tech Solution, I would like to discuss " +
@@ -242,7 +252,9 @@ export function Legal({ privacy }) {
         ],
         [
           "Analytics",
-          "This website does not use tracking cookies or third-party analytics.",
+          env.VITE_GOOGLE_ANALYTICS_ID
+            ? "With your permission, Google Analytics uses cookies to measure website usage. Change your choice using Privacy settings. Contact the studio for privacy questions."
+            : "This website does not use tracking cookies or third-party analytics.",
         ],
         [
           "External services",

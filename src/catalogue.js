@@ -22,12 +22,9 @@ function entry(service, slug, name, amount, features = [], options = {}) {
   } = options;
   const base = amount === null ? "" : money.format(amount);
   const qualifier = { starting: " onwards", minimum: "+" }[priceType] || "";
-  const unit =
-    priceType === "starting" && billingType === "monthly"
-      ? ""
-      : priceSuffix[billingType] || "";
+  const unit = priceSuffix[billingType] || "";
   const price = base
-    ? base + qualifier + unit
+    ? base + unit + qualifier
     : priceType === "pending"
       ? "Request pricing"
       : "Request a quote";
@@ -64,7 +61,7 @@ export const packages = [
     web,
     "landing-page",
     "Landing Page",
-    4999,
+    8999,
     [
       "Single-page responsive website",
       "Business introduction",
@@ -83,7 +80,7 @@ export const packages = [
     web,
     "business-website",
     "Business Website",
-    12999,
+    19999,
     [
       "Up to 5 pages",
       "Custom professional design",
@@ -106,7 +103,7 @@ export const packages = [
     web,
     "professional-website",
     "Professional Website",
-    22999,
+    29999,
     [
       "Up to 8–10 pages",
       "Custom UI/UX design",
@@ -125,7 +122,7 @@ export const packages = [
     web,
     "premium-website",
     "Premium Website",
-    34999,
+    39999,
     [
       "Up to 15 pages",
       "Premium custom UI/UX",
@@ -139,7 +136,6 @@ export const packages = [
     ],
     {
       tier: "Advanced",
-      priceType: "minimum",
       idealFor: "Larger businesses with complex website requirements.",
     },
   ),
@@ -180,68 +176,54 @@ export const packages = [
     social,
     "monthly-social-media-handling",
     "Monthly Social Media Handling",
-    2499,
+    9999,
     { priceType: "starting", billingType: "monthly" },
   ),
 
-  // Brochure page 3 and page 4 disagree on the price of the same 10-post pack.
   entry(
     social,
-    "social-media-basic",
-    "10 Post Design Pack",
-    null,
+    "starter-boost",
+    "Starter Boost",
+    9999,
     [
-      "10 branded post designs",
-      "Platform-ready sizes",
-      "1 revision per design",
-      "Delivery within 3–5 days",
-    ],
-    {
-      tier: "Social Media Basic",
-      priceType: "pending",
-      sourcePrices: { catalogue: 2499, dedicatedPackage: 1399 },
-    },
-  ),
-  entry(
-    social,
-    "social-media-business",
-    "20 Post Design Pack",
-    2499,
-    [
-      "20 branded post designs",
-      "Festival and promotional designs",
-      "1 revision per design",
-      "Delivery within 5–7 days",
-    ],
-    { tier: "Social Media Business" },
-  ),
-  entry(
-    social,
-    "social-media-growth",
-    "30 Post Design Pack",
-    3499,
-    [
-      "30 branded post designs",
-      "4 stories",
-      "1 cover or banner",
-      "2 revisions per design",
-      "Priority delivery",
-    ],
-    { tier: "Social Media Growth" },
-  ),
-  entry(
-    social,
-    "social-media-handling",
-    "Social Media Handling",
-    6999,
-    [
-      "Up to 20–24 posts per month",
-      "Posting and basic scheduling",
-      "Profile optimization and branding",
-      "Festival and campaign creatives",
+      "12 branded post designs",
+      "Posting and basic scheduling on 2 platforms",
+      "Profile optimization",
+      "Basic hashtag and caption support",
       "Monthly performance summary",
     ],
-    { tier: "Most Popular", billingType: "monthly" },
+    { billingType: "monthly" },
+  ),
+  entry(
+    social,
+    "growth-pro",
+    "Growth Pro",
+    17999,
+    [
+      "20–24 posts and 4 stories per month",
+      "Social media handling on 3 platforms",
+      "Meta (Facebook and Instagram) ads setup and management (ad budget extra)",
+      "Festival and campaign creatives",
+      "2 revisions per design",
+      "Monthly report with insights",
+    ],
+    { billingType: "monthly", tier: "Most Popular", featured: true },
+  ),
+  entry(
+    social,
+    "brand-authority",
+    "Brand Authority",
+    29999,
+    [
+      "30 posts, 8 stories and 4 reels per month",
+      "Full social media handling on all platforms",
+      "Meta and Google Ads management (ad budget extra)",
+      "Basic SEO and Google Business Profile optimization",
+      "Lead generation campaigns",
+      "Priority delivery and a dedicated account manager",
+      "Detailed monthly strategy and performance review",
+    ],
+    { billingType: "monthly" },
   ),
 
   line(print, "flyer", "Flyer", 499, { priceType: "starting" }),
@@ -310,7 +292,7 @@ export const packages = [
     care,
     "basic-maintenance",
     "Basic",
-    499,
+    999,
     [
       "Uptime monitoring",
       "Security checks",
@@ -324,7 +306,7 @@ export const packages = [
     care,
     "standard-maintenance",
     "Standard",
-    999,
+    1999,
     [
       "All Basic features",
       "Weekly backups",
@@ -332,13 +314,13 @@ export const packages = [
       "Performance checks",
       "Standard support",
     ],
-    { billingType: "monthly" },
+    { billingType: "monthly", tier: "Recommended" },
   ),
   entry(
     care,
     "premium-maintenance",
     "Premium",
-    1999,
+    2999,
     [
       "All Standard features",
       "Priority bug fixes",
@@ -355,6 +337,8 @@ export const packages = [
     "professional-business-kit",
     "Professional Business Kit",
     16999,
+    [],
+    { tier: "Flagship" },
   ),
   entry(combined, "business-growth-kit", "Business Growth Kit", 28999),
   entry(combined, "premium-launch-kit", "Premium Launch Kit", 44999, [], {
@@ -383,7 +367,13 @@ function service(
     description,
     headline,
     capabilities,
-    startingPrice,
+    startingPrice:
+      slug === social
+        ? "Design services from " +
+          packages.find((p) => p.slug === "story-design").price +
+          " · Monthly management from " +
+          packages.find((p) => p.slug === "starter-boost").price
+        : startingPrice,
   };
 }
 
@@ -432,7 +422,10 @@ export const services = [
       "Festival and promotional creatives",
       "Profile setup and branding",
       "Monthly content design",
-      "Scheduling and summaries by package",
+      "Scheduling, hashtags and captions by package",
+      "Meta Ads and Google Ads management by package; ad budget extra",
+      "Reels, lead generation, Google Business Profile and basic SEO where included",
+      "Monthly reporting and dedicated account management where included",
     ],
     "story-design",
   ),
@@ -504,3 +497,68 @@ export function enquiryUrl(item) {
   });
   return "/contact?" + query;
 }
+
+export const offers = [
+  {
+    slug: "launch-offer",
+    name: "Launch Offer",
+    headline: "15% OFF",
+    description: "Get 15% off your first month on any monthly package.",
+  },
+  {
+    slug: "3-month-commitment",
+    name: "3-Month Commitment",
+    headline: "1 Week Extra",
+    description: "Pay for 3 months and get 1 week of extra services free.",
+  },
+  {
+    slug: "6-month-plan",
+    name: "6-Month Plan",
+    headline: "Save 10%",
+    description: "Save 10% and get a free logo refresh or brand kit.",
+  },
+  {
+    slug: "referral-reward",
+    name: "Referral Reward",
+    headline: "₹1,000 OFF",
+    description:
+      "Refer a business and both of you get ₹1,000 off your next invoice.",
+  },
+  {
+    slug: "add-on-combo",
+    name: "Add-On Combo",
+    headline: "20% OFF",
+    description:
+      "Add a website or landing page to any Growth Pro or Brand Authority plan at 20% off.",
+  },
+];
+export const addons = [
+  {
+    slug: "extra-reel",
+    name: "Extra reel (video editing)",
+    amount: 999,
+    billingType: "each",
+    price: money.format(999) + " each",
+  },
+  {
+    slug: "landing-page-design",
+    name: "Landing page design (design only)",
+    amount: 4999,
+    billingType: "one-time",
+    price: money.format(4999),
+  },
+  {
+    slug: "google-business-profile",
+    name: "Google Business Profile setup",
+    amount: 1999,
+    billingType: "one-time",
+    price: money.format(1999),
+  },
+  {
+    slug: "content-calendar",
+    name: "Monthly content calendar",
+    amount: 1499,
+    billingType: "monthly",
+    price: money.format(1499) + "/month",
+  },
+];

@@ -8,6 +8,7 @@ import "@fontsource/outfit/latin-400.css";
 import "@fontsource/outfit/latin-600.css";
 import "@fontsource/outfit/latin-700.css";
 import "./beyond.css";
+import "./motion/royal.css";
 import App from "./App";
 async function start() {
   const root = document.getElementById("root");

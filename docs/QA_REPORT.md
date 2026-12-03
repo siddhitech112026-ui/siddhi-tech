@@ -1,3 +1,21 @@
+# Royal Motion verification
+
+Verified on 3 December 2026 against the finished local production build.
+
+| Check | Result |
+| --- | --- |
+| Build | Vite client and SSR builds succeeded. The prerender step wrote 17 routes. Vite reported that the SSR entry also statically imports Pages. |
+| Unit tests | All 8 passed, including catalogue, contact and brand-engine coverage. |
+| Browser regression tests | All 16 Playwright tests passed in Chrome. Coverage includes native shared-image capture, unsupported-API fallback, main focus, fragments, Back and Forward restoration, desktop wheel scrolling, keyboard interaction, touch and live reduced-motion changes. |
+| Responsive layout | The route matrix passed at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS pixels. A touch session also changed from phone portrait to tablet landscape. |
+| Accessibility | The route matrix passed the configured axe serious/critical A and AA checks. The suite verified reduced-motion video, static HTML, and visible story content. |
+| Component regression | Pricing selections, offer and add-on enquiries, the showroom, timeline workflows, FAQ and hero fallback passed. |
+| Additional desktop check | Five service round trips completed in each of throttled Chrome and Brave. See the performance report for timing and memory observations. |
+
+[Service image after the native transition](screenshots/motion-service-destination.png) · [Desktop home](screenshots/home-1440.png) · [Phone home](screenshots/home-390.png) · [Performance report](MOTION_PERFORMANCE_REPORT.md)
+
+---
+
 # Beyond Digital release verification
 
 Verified on 1 December 2026 against the local production build using Google Chrome.

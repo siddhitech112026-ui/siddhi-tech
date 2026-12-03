@@ -33,11 +33,11 @@ The deployable site is in `dist/`. The intermediate server-rendering bundle in `
 | Studio, process, industries, legal pages and service detail layout | `src/Pages.jsx` |
 | Route titles, descriptions and structured data | `src/meta.js` |
 
-Change the numeric rupee amount, billing type, price qualifier or features in the catalogue. The presenter formats amounts using Indian grouping. A null amount can represent a quote or a pending price according to its price type. Preserve each entry's slug so existing enquiry URLs continue working. The 10-post package retains both conflicting source figures internally.
+Change the numeric rupee amount, billing type, price qualifier or features in the catalogue. The presenter formats amounts using Indian grouping. A null amount can represent a quote or a pending price according to its price type. Preserve each entry's slug so existing enquiry URLs continue working. The five-page updated brochure is the current source of prices.
 
 To add a service, add catalogue entries and a service record with a unique slug, headline, description, capabilities and starting-price entry. Add its full and small WebP plates to the service media list in the same order. Navigation, service routes, metadata, the pricing selector and the generated pages read these records. Extend the integration tests if the new category introduces a new interaction.
 
-The client portfolio and public brochure require owner approval. For a future portfolio, obtain the client's permission, approved images, descriptions, attribution and accessibility text. Add the route, metadata and navigation only when the page contains approved work. Enable the optional PDF download only after the owner resolves the price discrepancy and approves the downloadable file.
+The client portfolio requires owner approval. For a future portfolio, obtain the client's permission, approved images, descriptions, attribution and accessibility text. Add the route, metadata and navigation only when the page contains approved work. The approved five-page brochure is served from public/documents/siddhi-tech-brochure.pdf.
 
 The supplied logo, brochures and inspector files are preserved in `siddhi-tech/`. Only public assets in `public/` enter the production build. Font licence notices ship in `public/licenses/`.
 
@@ -83,3 +83,9 @@ The browser suite serves the production output on localhost port 4173. It uses s
 6. Verify direct service URLs, the unknown-route response status, canonical origin, sitemap, configured contact alternatives and an authorized mailbox delivery. Submit the generated sitemap in the verified Search Console property.
 
 [Reference audit](docs/VISIONIX_REFERENCE_ANALYSIS.md) · [Design system](docs/SIDDHI_TECH_DESIGN.md) · [Implementation guide](docs/SIDDHI_TECH_SKILL.md)
+
+## SEO maintenance
+
+The canonical origin defaults to https://siddhitech.store and can be set with VITE_SITE_URL. Update route metadata in src/meta.js and service information and approved prices in src/catalogue.js. Add approved service routes to the router and catalogue, then confirm they appear in the generated sitemap. The build prerenders the routes and creates robots.txt and sitemap.xml. Run npm run build and npm run validate:seo after changes.
+
+The optional VITE_GOOGLE_ANALYTICS_ID enables consent-gated GA4. Search verification meta values can be supplied through VITE_GOOGLE_SITE_VERIFICATION and VITE_BING_SITE_VERIFICATION. See docs/seo for deployment, search-console setup, content review and recurring maintenance. Publish articles only after their source, author and content have been approved.

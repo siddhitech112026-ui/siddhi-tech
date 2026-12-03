@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState, lazy, Suspense, Component } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { MotionController, RouteMotion } from "./motion/runtime";
 import Home from "./Beyond";
+import Analytics from "./seo/Analytics";
 import { Pricing } from "./Pricing";
 import { services } from "./catalogue";
 import { ContactLinks } from "./ContactLinks";
@@ -151,7 +153,7 @@ function Header() {
             )}
           </nav>
           <Link className="btn primary head-cta" to="/contact">
-            Let's Talk ↗
+            Let's Talk <span className="cta-arrow" aria-hidden="true">↗</span>
           </Link>
           <button
             ref={button}
@@ -256,19 +258,16 @@ function Footer() {
         <span>© Siddhi Tech Solution</span>
         <Link to="/privacy-policy">Privacy policy</Link>
         <Link to="/terms-and-conditions">Terms &amp; conditions</Link>
-        {safeUrl(env.VITE_SOCIAL_URL) && (
-          <a href={safeUrl(env.VITE_SOCIAL_URL)}>Social profile</a>
+        {safeUrl(env.VITE_SOCIAL_URL || "https://www.instagram.com/tech.siddhi/") && (
+          <a href={safeUrl(env.VITE_SOCIAL_URL || "https://www.instagram.com/tech.siddhi/")}>Social profile</a>
         )}
-        {safeUrl(env.VITE_APPROVED_BROCHURE_URL) && (
-          <a href={safeUrl(env.VITE_APPROVED_BROCHURE_URL)}>Studio brochure</a>
-        )}
+        <a href="/documents/siddhi-tech-brochure.pdf">Studio brochure</a>
       </div>
     </footer>
   );
 }
 function Effects() {
-  const { pathname } = useLocation(),
-    previous = useRef(pathname);
+  const { pathname } = useLocation();
   useEffect(() => {
     const m = metadata(pathname);
     document.title = m.title;
@@ -286,63 +285,6 @@ function Effects() {
     if (m.url && canonical) canonical.href = m.url;
     const schema = document.querySelector("#business-schema");
     if (schema) schema.textContent = JSON.stringify(m.schema);
-    if (previous.current !== pathname) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-      document.getElementById("main")?.focus({ preventScroll: true });
-      previous.current = pathname;
-    }
-    let cleanup,
-      disposed = false;
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const enableScroll = () => {
-      if (media.matches || disposed) return;
-      Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-        import("lenis"),
-      ]).then(([{ gsap }, { ScrollTrigger }, { default: Lenis }]) => {
-        if (disposed || media.matches) return;
-        gsap.registerPlugin(ScrollTrigger);
-        const lenis = new Lenis({
-          autoRaf: true,
-          smoothWheel: true,
-          prevent: (node) => node.closest?.("dialog,select,textarea"),
-        });
-        lenis.on("scroll", ScrollTrigger.update);
-        const ctx = gsap.context(() => {
-          document.querySelectorAll(".timeline li").forEach((el) =>
-            gsap.from(el, {
-              y: 16,
-              duration: 0.5,
-              scrollTrigger: { trigger: el, start: "top 95%", once: true },
-            }),
-          );
-        });
-        cleanup = () => {
-          ctx.revert();
-          lenis.destroy();
-        };
-      });
-    };
-    // Touch devices retain native scrolling and avoid the wheel-animation bundles.
-    if (matchMedia("(pointer: fine)").matches) {
-      if (document.readyState === "complete") enableScroll();
-      else window.addEventListener("load", enableScroll, { once: true });
-    }
-    const reduce = () => {
-      if (media.matches) {
-        disposed = true;
-        cleanup?.();
-        cleanup = null;
-      }
-    };
-    media.addEventListener("change", reduce);
-    return () => {
-      disposed = true;
-      cleanup?.();
-      media.removeEventListener("change", reduce);
-      window.removeEventListener("load", enableScroll);
-    };
   }, [pathname]);
   return null;
 }
@@ -357,6 +299,7 @@ export default function App({ pages = lazyPages, Contact = ContactPage }) {
       </a>
       <Header />
       <Effects />
+      <MotionController />
       <main id="main" tabIndex="-1">
         <PageBoundary key={pathname}>
           <Suspense
@@ -366,6 +309,7 @@ export default function App({ pages = lazyPages, Contact = ContactPage }) {
               </div>
             }
           >
+            <RouteMotion />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/ui-demo" element={<ComponentDemos />} />
@@ -390,6 +334,7 @@ export default function App({ pages = lazyPages, Contact = ContactPage }) {
         </PageBoundary>
       </main>
       <Footer />
+      <Analytics />
     </>
   );
 }

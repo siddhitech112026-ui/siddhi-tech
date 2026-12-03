@@ -92,6 +92,13 @@ export const benefits = [
   ],
 ];
 export const faq = [
+  ["Do you manage paid advertisements?", "Meta Ads management is included in Growth Pro and Brand Authority. Google Ads management is included in Brand Authority. Advertising budgets are extra."],
+  ["Are advertising budgets included?", "Advertising spend is separate from management fees and confirmed according to campaign requirements."],
+  ["Can you guarantee leads and sales?", "We support visibility, engagement and lead generation. Specific leads, sales, advertising results and rankings cannot be guaranteed."],
+  ["Do you provide reels?", "Brand Authority includes four reels per month. Additional reel editing is available as an add-on."],
+  ["Are discounts available?", "Launch discounts, commitment plans, referral rewards and eligible website combination discounts are available. Eligibility and scope are confirmed in the proposal."],
+  ["What is the difference between landing page design and development?", "Landing page design is a design-only add-on. The development package includes the development deliverables listed in our catalogue."],
+
   ['What benefit will a website provide to my business?', 'A clear website helps interested customers discover your services, understand your offer and contact you. It gives your business a consistent place to present information.'],
   ['Why should I invest in branding and digital marketing?', 'A recognizable identity and consistent creative materials help people remember your business across websites, social media and printed communications.'],
   ['I already have Instagram and WhatsApp. Do I still need a website?', 'A website brings your services, business information and enquiry options together. It can complement your social profiles and give customers a useful destination from search.'],
@@ -131,11 +138,11 @@ export const faq = [
   ],
   [
     "Can you handle my social media accounts?",
-    "The handling package includes posting, basic scheduling, profile branding and monthly performance summaries.",
+    "Starter Boost, Growth Pro and Brand Authority offer content, scheduling, account handling and reporting according to the selected plan.",
   ],
   [
     "Do you provide website maintenance?",
-    "Yes. Monthly plans cover monitoring, backups, fixes and updates according to the selected tier.",
+    "Yes. Basic, Standard and Premium monthly plans cover monitoring, backups, fixes and updates according to the selected tier.",
   ],
   [
     "How many revisions are included?",
@@ -159,8 +166,8 @@ export const mission =
 export const vision =
   "To be a trusted digital and branding partner for small and medium businesses, helping them build strong, recognizable and future-ready brands.";
 export const env = import.meta.env;
-export const phone = env.VITE_BUSINESS_PHONE || "";
-export const email = env.VITE_BUSINESS_EMAIL || "";
+export const phone = env.VITE_BUSINESS_PHONE || "+918088251928";
+export const email = env.VITE_BUSINESS_EMAIL || "siddhitech112026@gmail.com";
 export function safeUrl(raw) {
   try {
     const url = new URL(raw);

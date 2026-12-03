@@ -183,3 +183,18 @@ test("both workflows, industry rows and desktop services navigation", async ({
   await expect(page.locator(".industry-grid article")).toHaveCount(10);
   await expect(page.locator(".industry-grid a")).toHaveCount(0);
 });
+
+test("updated catalogue, offer and add-on enquiries", async ({ page }) => {
+  await page.goto("/pricing?category=social-media-digital-design");
+  const section = page.locator(".pc-section").first();
+  for (const text of ["Starter Boost", "₹9,999/month", "Growth Pro", "₹17,999/month", "Most Popular", "Brand Authority", "₹29,999/month"]) await expect(section.getByText(text, { exact: true }).first()).toBeVisible();
+  await expect(page.locator("#offers .pc-card")).toHaveCount(5);
+  await expect(page.locator("#add-ons .pc-card")).toHaveCount(4);
+  await page.locator('#offers a[href="/contact?offer=6-month-plan"]').click();
+  await expect(page.getByText(/Selected offer: 6-Month Plan/)).toBeVisible();
+  await page.goto("/contact?service=social-media-digital-design&package=social-media-basic");
+  await expect(page.locator("[name=service]")).toHaveValue("social-media-digital-design");
+  await expect(page.locator("[name=package]")).toHaveValue("");
+  await page.goto("/contact?addon=landing-page-design");
+  await expect(page.getByText(/Selected add-on: Landing page design/)).toContainText("₹4,999");
+});

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { readMode, watchMode } from "./motion/preferences";
 import { Link } from "react-router-dom";
 import { Pause, Play, ArrowUpRight } from "lucide-react";
 import { services } from "./catalogue";
@@ -13,36 +14,30 @@ function Cinema() {
     [started, setStarted] = useState(false),
     [available, setAvailable] = useState(true);
   useEffect(() => {
-    const el = video.current,
-      reduce = matchMedia("(prefers-reduced-motion: reduce)"),
-      small = matchMedia("(max-width:700px)");
+    const el = video.current;
     let visible = false;
     const sync = () => {
       if (
         visible &&
         !document.hidden &&
         (intent === "play" ||
-          (intent === "auto" &&
-            !small.matches &&
-            !reduce.matches &&
-            !navigator.connection?.saveData))
+          (intent === "auto" && readMode() === "full"))
       )
         el.play().catch(() => {});
       else el.pause();
     };
+    if (!window.IntersectionObserver) return;
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
     });
     observer.observe(el);
     document.addEventListener("visibilitychange", sync);
-    reduce.addEventListener("change", sync);
-    small.addEventListener("change", sync);
+    const unwatch = watchMode(sync);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
-      reduce.removeEventListener("change", sync);
-      small.removeEventListener("change", sync);
+      unwatch();
     };
   }, [intent]);
   return (
@@ -207,7 +202,7 @@ function Showroom() {
               </div>
             ))}
           </div>
-          <div className="room-caption">
+          <div key={service.slug} className="room-caption">
             <div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
@@ -258,13 +253,10 @@ function Transformation() {
   const root = useRef(),
     [active, setActive] = useState(0);
   useEffect(() => {
-    const desktop = matchMedia(
-      "(min-width:701px) and (prefers-reduced-motion:no-preference)",
-    );
     let observer;
     const sync = () => {
       observer?.disconnect();
-      if (!desktop.matches) return;
+      if (readMode() !== "full" || !window.IntersectionObserver) return;
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -279,10 +271,10 @@ function Transformation() {
         .forEach((el) => observer.observe(el));
     };
     sync();
-    desktop.addEventListener("change", sync);
+    const unwatch = watchMode(sync);
     return () => {
       observer?.disconnect();
-      desktop.removeEventListener("change", sync);
+      unwatch();
     };
   }, []);
   return (

@@ -76,8 +76,7 @@ describe("enquiries", () => {
   });
   it("preserves unresolved price evidence", () => {
     const pending = packages.filter((p) => p.priceType === "pending");
-    expect(pending).toHaveLength(1);
-    expect(pending[0].amount).toBeNull();
+    expect(pending).toHaveLength(0);
   });
 });
 

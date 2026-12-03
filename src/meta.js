@@ -1,5 +1,5 @@
 import { services } from "./catalogue";
-import { env, safeUrl } from "./content";
+import { env, safeUrl, phone, email } from "./content";
 export const navigation = [
   ["/", "Home"],
   ["/about", "About"],
@@ -49,33 +49,43 @@ export function metadata(path) {
     "Page not found";
   const title =
     path === "/"
-      ? "Siddhi Tech Solution | Beyond Digital · Bengaluru Creative Studio"
-      : name + " | Siddhi Tech Solution";
-  const desc =
-    service?.description || descriptions[path] || descriptions["/404"];
-  const origin = safeUrl(env.VITE_SITE_URL);
+      ? "Web Development & Branding Bengaluru | Siddhi Tech Solution"
+      : name + " | Siddhi Tech Solution Bengaluru";
+  const desc = service
+    ? service.description.replace(/\.$/, "") + " Explore " + service.title.toLowerCase() + " services in Bengaluru."
+    : descriptions[path] || descriptions["/404"];
+  const origin = safeUrl(env.VITE_SITE_URL) || "https://siddhitech.store";
   const url = origin ? new URL(path, origin).href : "";
   const business = {
-    "@type": "ProfessionalService",
+    "@type": "Organization",
+    "@id": origin + "/#organization",
     name: "Siddhi Tech Solution",
-    areaServed: "Bengaluru, Karnataka, India",
-    ...(origin && { url: origin }),
+    url: origin + "/",
+    logo: new URL("/studio-logo.webp", origin).href,
+    telephone: phone,
+    email,
+    sameAs: ["https://www.instagram.com/tech.siddhi/"],
+    areaServed: { "@type": "City", name: "Bengaluru" },
   };
+  const graph = [
+    business,
+    { "@type": "WebSite", "@id": origin + "/#website", name: "Siddhi Tech Solution", url: origin + "/", publisher: { "@id": business["@id"] } },
+  ];
+  if (service) {
+    graph.push(
+      { "@type": "Service", "@id": url + "#service", name: service.title, serviceType: service.title, description: desc, url, provider: { "@id": business["@id"] }, areaServed: { "@type": "City", name: "Bengaluru" } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: origin + "/" },
+        { "@type": "ListItem", position: 2, name: "Services", item: origin + "/services" },
+        { "@type": "ListItem", position: 3, name: service.title, item: url },
+      ] },
+    );
+  }
   return {
     title,
     desc,
     url,
     missing: !known || path === "/404" || path === "/ui-demo",
-    schema: {
-      "@context": "https://schema.org",
-      ...(service
-        ? {
-            "@type": "Service",
-            serviceType: service.title,
-            description: desc,
-            provider: business,
-          }
-        : business),
-    },
+    schema: { "@context": "https://schema.org", "@graph": graph },
   };
 }

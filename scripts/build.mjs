@@ -50,6 +50,8 @@ for (const route of paths) {
   }
   const extra = [
     fontPreloads,
+    env.VITE_GOOGLE_SITE_VERIFICATION && '<meta name="google-site-verification" content="' + escape(env.VITE_GOOGLE_SITE_VERIFICATION) + '">',
+    env.VITE_BING_SITE_VERIFICATION && '<meta name="msvalidate.01" content="' + escape(env.VITE_BING_SITE_VERIFICATION) + '">',
     m.url && '<link rel="canonical" href="' + escape(m.url) + '">',
     m.url &&
       '<meta property="og:image" content="' +
@@ -71,7 +73,7 @@ for (const route of paths) {
   if (route === "/404") await fs.writeFile("dist/404.html", html);
 }
 const urls = paths
-  .filter((p) => p !== "/404")
+  .filter((p) => !metadata(p).missing)
   .map((p) => metadata(p).url)
   .filter(Boolean);
 if (urls.length)

@@ -13,6 +13,7 @@ export function ServiceMedia({ index = 0 }) {
   return (
     <img
       className="service-media"
+      onLoad={event => event.currentTarget.classList.add("media-ready")}
       src={base + ".webp"}
       srcSet={base + "-640.webp 640w, " + base + ".webp " + width + "w"}
       sizes="(max-width:700px) 90vw, 45vw"

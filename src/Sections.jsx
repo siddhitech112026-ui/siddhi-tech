@@ -16,7 +16,7 @@ import {
   Plus,
 } from "lucide-react";
 import { industries, steps, benefits, faq } from "./content";
-import { services, packages } from "./catalogue";
+import { services, packages, addons } from "./catalogue";
 import { ServiceMedia } from "./ServiceMedia";
 const icons = [
   Store,
@@ -173,6 +173,7 @@ export function FAQ() {
             <div
               id={"answer-" + i}
               className={"faq-answer" + (open === i ? " expanded" : "")}
+              inert={open !== i}
               aria-hidden={open !== i}
             >
               <div>
@@ -183,6 +184,23 @@ export function FAQ() {
                       ". "
                     : ""}
                   {a}
+                  {q === "Do you provide website maintenance?" &&
+                    " Plans start at " +
+                      packages.find((p) => p.slug === "basic-maintenance")
+                        .price +
+                      "."}
+                  {q === "Do you provide reels?" &&
+                    " Extra reel editing costs " +
+                      addons.find((a) => a.slug === "extra-reel").price +
+                      "."}
+                  {q ===
+                    "What is the difference between landing page design and development?" &&
+                    " Design costs " +
+                      addons.find((a) => a.slug === "landing-page-design")
+                        .price +
+                      " and development costs " +
+                      packages.find((p) => p.slug === "landing-page").price +
+                      "."}
                 </p>
               </div>
             </div>

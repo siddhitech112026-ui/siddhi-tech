@@ -1,7 +1,13 @@
 import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Check, ChevronDown, Layers3 } from "lucide-react";
-import { categories, enquiryUrl, packages } from "./catalogue.js";
+import { Check, ChevronDown, Layers3, Sparkles } from "lucide-react";
+import {
+  categories,
+  enquiryUrl,
+  packages,
+  offers,
+  addons,
+} from "./catalogue.js";
 
 const web = "website-development";
 const combined = "combination-packages";
@@ -28,7 +34,7 @@ function Enquire({ item }) {
 }
 
 function PackageCard({ item, preview = false }) {
-  const featured = item.slug === "business-website";
+  const featured = item.slug === "business-website" || item.featured;
   const frequency =
     item.billingType === "monthly"
       ? "Monthly plan"
@@ -226,6 +232,45 @@ export function Pricing() {
         ))}
       </nav>
       <Prices service={current} />
+      <section className="pc-section" id="offers">
+        <div className="pc-section-head">
+          <h2>Deals &amp; Offers</h2>
+          <p>
+            Offer eligibility, combination terms and final scope are confirmed
+            in the project proposal. Ad budgets are extra.
+          </p>
+        </div>
+        <div className="pc-grid pc-count-3">
+          {offers.map((offer) => (
+            <article className="pc-card" key={offer.slug}>
+              <span className="pc-card-meta">
+                <Sparkles size={16} aria-hidden="true" /> {offer.name}
+              </span>
+              <h3>{offer.headline}</h3>
+              <p>{offer.description}</p>
+              <Link className="pc-enquire" to={"/contact?offer=" + offer.slug}>
+                Enquire About Offer
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="pc-section" id="add-ons">
+        <div className="pc-section-head">
+          <h2>Optional Add-Ons</h2>
+        </div>
+        <div className="pc-grid pc-count-4">
+          {addons.map((addon) => (
+            <article className="pc-card" key={addon.slug}>
+              <h3>{addon.name}</h3>
+              <div className="pc-price">{addon.price}</div>
+              <Link className="pc-enquire" to={"/contact?addon=" + addon.slug}>
+                Enquire about add-on
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
