@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, lazy, Suspense, Component } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { MotionController, RouteMotion } from "./motion/runtime";
+import { Menu, X, ArrowUp } from "lucide-react";
+import { MotionController, RouteMotion, scrollToTop } from "./motion/runtime";
 import Home from "./Beyond";
 import Analytics from "./seo/Analytics";
 import { Pricing } from "./Pricing";
@@ -266,6 +266,28 @@ function Footer() {
     </footer>
   );
 }
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 400);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return visible ? (
+    <button
+      className="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      onClick={() => {
+        document.getElementById("main")?.focus({ preventScroll: true });
+        scrollToTop();
+      }}
+    >
+      <ArrowUp size={21} aria-hidden="true" />
+    </button>
+  ) : null;
+}
 function Effects() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -335,6 +357,7 @@ export default function App({ pages = lazyPages, Contact = ContactPage }) {
       </main>
       <Footer />
       <Analytics />
+      <BackToTop />
     </>
   );
 }

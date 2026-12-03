@@ -110,3 +110,14 @@ test("native transition captures the matching service hero", async ({
     .locator(".detail-intro")
     .screenshot({ path: "docs/screenshots/motion-service-destination.png" });
 });
+
+test("gallery transition navigates without animating the persistent header", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.locator("html")).not.toHaveClass(/gallery-transition/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+});

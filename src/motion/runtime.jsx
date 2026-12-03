@@ -10,6 +10,12 @@ let transition;
 let commitShared;
 const mode = () => document.documentElement.dataset.motion;
 
+export function scrollToTop() {
+  const immediate = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (scroller) scroller.scrollTo(0, { immediate });
+  else window.scrollTo({ top: 0, behavior: immediate ? "instant" : "smooth" });
+}
+
 export function MotionController() {
   const navigate = useNavigate();
   useLayoutEffect(() => {
@@ -66,7 +72,7 @@ export function MotionController() {
       commitShared?.resolve();
       transition = undefined;
       commitShared = undefined;
-      document.documentElement.classList.remove("sharing-service");
+      document.documentElement.classList.remove("sharing-service", "gallery-transition");
       document.documentElement.style.removeProperty("--shared-image");
     }
     function shared(event) {
@@ -83,22 +89,22 @@ export function MotionController() {
       cancelShared();
       if (lastEntry) positions.set(lastEntry.key, window.scrollY);
       const link = event.target.closest?.("a[href]");
-      const card = link?.closest(".service-card");
-      if (
-        !card ||
-        !link.pathname.startsWith("/services/") ||
-        link.origin !== location.origin ||
-        mode() !== "full" ||
-        !document.startViewTransition
-      )
-        return;
-      const image = card.querySelector(".service-media");
-      if (!image) return;
+      if (!link || link.origin !== window.location.origin ||
+          link.pathname === window.location.pathname || link.target && link.target !== "_self" ||
+          link.hasAttribute("download") || link.hasAttribute("data-no-transition") ||
+          mode() === "reduced" || !document.startViewTransition) return;
+      const card = link.closest(".service-card");
+      const image = mode() === "full" && link.pathname.startsWith("/services/")
+        ? card?.querySelector(".service-media") : null;
+      const name = image ? "service-" + link.pathname.split("/").pop() : null;
       event.preventDefault();
-      const name = "service-" + link.pathname.split("/").pop();
-      image.style.viewTransitionName = name;
-      document.documentElement.style.setProperty("--shared-image", name);
-      document.documentElement.classList.add("sharing-service");
+      if (image) {
+        image.style.viewTransitionName = name;
+        document.documentElement.style.setProperty("--shared-image", name);
+        document.documentElement.classList.add("sharing-service");
+      } else {
+        document.documentElement.classList.add("gallery-transition");
+      }
       const current = document.startViewTransition(async () => {
         if (transition !== current) return;
         let timer;
@@ -106,19 +112,19 @@ export function MotionController() {
           commitShared = { path: link.pathname, resolve };
           timer = setTimeout(resolve, 450);
         });
-        flushSync(() => navigate(link.pathname));
+        flushSync(() => navigate(link.pathname + link.search + link.hash));
         await committed;
         clearTimeout(timer);
       });
       transition = current;
       current.finished.finally(() => {
-        if (image.style.viewTransitionName === name)
+        if (image && image.style.viewTransitionName === name)
           image.style.viewTransitionName = "";
         if (transition === current) {
           commitShared = undefined;
           document.documentElement.style.removeProperty("--shared-image");
           transition = undefined;
-          document.documentElement.classList.remove("sharing-service");
+          document.documentElement.classList.remove("sharing-service", "gallery-transition");
         }
       });
     }
