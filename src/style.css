@@ -162,6 +162,7 @@ p {
 }
 .top nav {
   display: flex;
+  align-items: center;
   gap: 28px;
   font-size: 0.89rem;
   margin-right: 18px;
@@ -971,4 +972,9 @@ select:user-invalid {
   justify-content: center;
   width: 32px;
   height: 36px;
+}
+
+.contact-brand-icon {
+  object-fit: contain;
+  flex-shrink: 0;
 }
