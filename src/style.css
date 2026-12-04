@@ -966,7 +966,7 @@ select:user-invalid {
 }
 .contact-links-compact {
   flex-wrap: nowrap;
-  gap: 2px;
+  gap: 14px;
 }
 .contact-links-compact a {
   justify-content: center;
