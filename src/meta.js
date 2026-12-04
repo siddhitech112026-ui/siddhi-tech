@@ -61,7 +61,7 @@ export function metadata(path) {
     "@id": origin + "/#organization",
     name: "Siddhi Tech Solution", alternateName: "Siddhi Tech",
     url: origin + "/",
-    logo: new URL("/studio-logo.webp", origin).href,
+    logo: new URL("/logo.png", origin).href,
     telephone: phone,
     email,
     ...(socialProfile && { sameAs: [socialProfile] }),
