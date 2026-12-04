@@ -954,3 +954,21 @@ select:user-invalid {
   }
 }
 
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.contact-links svg {
+  flex-shrink: 0;
+}
+.contact-links-compact {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.contact-links-compact a {
+  justify-content: center;
+  width: 32px;
+  height: 36px;
+}

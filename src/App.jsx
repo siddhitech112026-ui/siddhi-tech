@@ -151,6 +151,7 @@ function Header() {
                 </Link>
               ),
             )}
+            <ContactLinks compact />
           </nav>
           <Link className="btn primary head-cta" to="/contact">
             Let's Talk <span className="cta-arrow" aria-hidden="true">↗</span>
