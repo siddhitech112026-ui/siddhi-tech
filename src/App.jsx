@@ -7,7 +7,7 @@ import Analytics from "./seo/Analytics";
 import { Pricing } from "./Pricing";
 import { services } from "./catalogue";
 import { ContactLinks } from "./ContactLinks";
-import { env, safeUrl } from "./content";
+import { socialProfile } from "./content";
 import { navigation, metadata } from "./meta";
 import ContactPage from "./Contact";
 const ComponentDemos = lazy(() => import("./components/ComponentDemos"));
@@ -231,7 +231,7 @@ function Footer() {
         <div>
           <Logo />
           <p>
-            Technology × Design × Branding
+            Siddhi Tech · Web development and branding
             <br />
             Bengaluru, Karnataka, India
           </p>
@@ -258,8 +258,8 @@ function Footer() {
         <span>© Siddhi Tech Solution</span>
         <Link to="/privacy-policy">Privacy policy</Link>
         <Link to="/terms-and-conditions">Terms &amp; conditions</Link>
-        {safeUrl(env.VITE_SOCIAL_URL || "https://www.instagram.com/tech.siddhi/") && (
-          <a href={safeUrl(env.VITE_SOCIAL_URL || "https://www.instagram.com/tech.siddhi/")}>Social profile</a>
+        {socialProfile && (
+          <a href={socialProfile}>Social profile</a>
         )}
         <a href="/documents/siddhi-tech-brochure.pdf">Studio brochure</a>
       </div>

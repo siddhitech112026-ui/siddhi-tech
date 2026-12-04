@@ -152,9 +152,10 @@ export function About() {
           </>
         }
       >
-        We’re an independent technology and creative design studio in Bengaluru.
-        We help small and medium businesses bring their identity, website and
-        everyday communications together.
+        Siddhi Tech Solution, also known as Siddhi Tech, is an independent digital
+        creative studio in Bengaluru. At <Link to="/">siddhitech.store</Link>,
+        explore our <Link to="/services">website development, branding, social
+        media, promotional design, SEO and website maintenance services</Link>.
       </Intro>
       <div className="soft">
         <section className="wrap section paired">
@@ -177,6 +178,9 @@ export function About() {
       </section>
       <section className="wrap section">
         <h2>How we work together.</h2>
+        <p>Start with our <Link to="/pricing">published packages and pricing</Link>,
+          then <Link to="/contact">discuss your brief with the studio</Link>. We agree
+          on deliverables and costs before design begins.</p>
         <Timeline />
         <Link className="textlink" to="/industries">
           See the industries we serve

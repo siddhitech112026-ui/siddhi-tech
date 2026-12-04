@@ -119,9 +119,7 @@ test("every pricing entry maps to the correct contact selection", async ({
   }
   await page.goto("/contact?service=invalid&package=invalid");
   await expect(page.locator("[name=service]")).toHaveValue("");
-  await expect(
-    page.getByRole("button", { name: "Send enquiry" }),
-  ).toBeDisabled();
+  await expect(page.locator("select[name=service]:invalid")).toHaveCount(1);
   await page.goto("/unknown-route");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Page not found.",

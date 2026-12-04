@@ -1,5 +1,5 @@
 import { services } from "./catalogue";
-import { env, safeUrl, phone, email } from "./content";
+import { env, safeUrl, socialProfile, phone, email } from "./content";
 export const navigation = [
   ["/", "Home"],
   ["/about", "About"],
@@ -11,7 +11,7 @@ export const navigation = [
 ];
 const descriptions = {
   "/ui-demo": "Interactive UI component examples.",
-  "/": "Siddhi Tech Solution is a Bengaluru studio for website development, brand identity, digital design, SEO and ongoing website support.",
+  "/": "Siddhi Tech Solution is a digital creative studio in Bengaluru. Explore website development, branding, social media management and SEO services for your business.",
   "/about":
     "Meet the Bengaluru design and technology studio helping businesses develop a consistent professional identity.",
   "/services":
@@ -49,27 +49,27 @@ export function metadata(path) {
     "Page not found";
   const title =
     path === "/"
-      ? "Web Development & Branding Bengaluru | Siddhi Tech Solution"
+      ? "Siddhi Tech Solution | Digital Marketing & Web Development"
       : name + " | Siddhi Tech Solution Bengaluru";
   const desc = service
     ? service.description.replace(/\.$/, "") + " Explore " + service.title.toLowerCase() + " services in Bengaluru."
     : descriptions[path] || descriptions["/404"];
-  const origin = safeUrl(env.VITE_SITE_URL) || "https://siddhitech.store";
-  const url = origin ? new URL(path, origin).href : "";
+  const origin = new URL(safeUrl(env.VITE_SITE_URL) || "https://siddhitech.store").origin;
+  const url = new URL(path, origin).href;
   const business = {
     "@type": "Organization",
     "@id": origin + "/#organization",
-    name: "Siddhi Tech Solution",
+    name: "Siddhi Tech Solution", alternateName: "Siddhi Tech",
     url: origin + "/",
     logo: new URL("/studio-logo.webp", origin).href,
     telephone: phone,
     email,
-    sameAs: ["https://www.instagram.com/tech.siddhi/"],
+    ...(socialProfile && { sameAs: [socialProfile] }),
     areaServed: { "@type": "City", name: "Bengaluru" },
   };
   const graph = [
     business,
-    { "@type": "WebSite", "@id": origin + "/#website", name: "Siddhi Tech Solution", url: origin + "/", publisher: { "@id": business["@id"] } },
+    { "@type": "WebSite", "@id": origin + "/#website", name: "Siddhi Tech Solution", alternateName: "Siddhi Tech", url: origin + "/", publisher: { "@id": business["@id"] } },
   ];
   if (service) {
     graph.push(

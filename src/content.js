@@ -176,6 +176,8 @@ export function safeUrl(raw) {
     return "";
   }
 }
+export const socialProfile = safeUrl(env.VITE_SOCIAL_URL || "https://www.instagram.com/tech.siddhi/");
+
 export function whatsapp(
   number,
   message = "Hello Siddhi Tech Solution, I would like to discuss a project.",

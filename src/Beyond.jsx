@@ -368,13 +368,13 @@ export default function Beyond() {
             <em>Your digital creative partner.</em>
           </h2>
           <p>
-            We’re a Bengaluru-based technology and creative design studio. We
-            bring technology and creativity together to help businesses
-            communicate clearly, look professional and connect with their
-            customers.
+            Siddhi Tech Solution is a digital creative studio in Bengaluru. We build
+            websites, design brand identities and manage digital marketing so
+            customers can recognise your business from their first search to
+            their next visit.
           </p>
           <Link className="textlink" to="/about">
-            Discover Our Approach <ArrowUpRight size={18} />
+            About Siddhi Tech <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
