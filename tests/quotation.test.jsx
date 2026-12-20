@@ -1,0 +1,44 @@
+import React from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import QuotationForm from '../src/components/QuotationForm';
+import { env } from '../src/content';
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+describe('quotation requests', () => {
+  it('shows and clears the missing-service error', () => {
+    env.VITE_WEB3FORMS_ACCESS_KEY = 'mock';
+    render(<MemoryRouter><QuotationForm /></MemoryRouter>);
+    const form = screen.getByRole('button', {name:'Request My Quotation'}).form;
+    fireEvent.submit(form);
+    expect(screen.getByRole('alert').textContent).toBe('Please select at least one service.');
+    expect(document.activeElement).toBe(screen.getByRole('alert'));
+    fireEvent.click(screen.getByLabelText('Not sure — need professional consultation'));
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+  it('preselects a valid package, drops deselected requirements and retries failed delivery', async () => {
+    env.VITE_WEB3FORMS_ACCESS_KEY = 'mock';
+    const fetch = vi.fn().mockResolvedValueOnce({ok:false,json:async()=>({success:false})}).mockResolvedValueOnce({ok:true,json:async()=>({success:true})});
+    vi.stubGlobal('fetch', fetch);
+    render(<MemoryRouter initialEntries={['/quotation?service=website-development&package=business-website']}><QuotationForm /></MemoryRouter>);
+    const web = screen.getByRole('group', {name:'Website Development requirements'});
+    expect(within(web).getByLabelText('Optional package').value).toBe('Business Website');
+    fireEvent.change(within(web).getByLabelText('Existing domain availability'), {target:{value:'Available'}});
+    fireEvent.click(screen.getByLabelText('Branding & Graphic Design'));
+    fireEvent.click(screen.getByLabelText('Website Development'));
+    fireEvent.change(screen.getByLabelText('Full name *'), {target:{value:'Test customer'}});
+    fireEvent.change(screen.getByLabelText('Email address *'), {target:{value:'test@example.invalid'}});
+    fireEvent.change(screen.getByLabelText('Detailed project requirements *'), {target:{value:'Brand identity'}});
+    fireEvent.click(screen.getByRole('checkbox', {name:/I agree to the/}));
+    fireEvent.submit(screen.getByRole('button', {name:'Request My Quotation'}).form);
+    await screen.findByRole('alert');
+    const payload = JSON.parse(fetch.mock.calls[0][1].body);
+    expect(payload.summary).toContain('Branding & Graphic Design');
+    expect(payload.summary).not.toContain('Existing domain availability');
+    expect(payload.summary).not.toMatch(/₹|package_price/);
+    expect(screen.getByLabelText('Detailed project requirements *').value).toBe('Brand identity');
+    fireEvent.submit(screen.getByRole('button', {name:'Request My Quotation'}).form);
+    await waitFor(() => expect(screen.getByText('Your quotation request has been received.')).toBeTruthy());
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+});

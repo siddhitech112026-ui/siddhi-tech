@@ -67,8 +67,8 @@ export const steps = {
 };
 export const benefits = [
   [
-    "Transparent pricing",
-    "See published package prices and confirm your scope before committing.",
+    "Clear project proposals",
+    "Confirm your project scope and deliverables in a personalised proposal.",
   ],
   [
     "Built around your business",
@@ -96,7 +96,8 @@ export const faq = [
   ["Are advertising budgets included?", "Advertising spend is separate from management fees and confirmed according to campaign requirements."],
   ["Can you guarantee leads and sales?", "We support visibility, engagement and lead generation. Specific leads, sales, advertising results and rankings cannot be guaranteed."],
   ["Do you provide reels?", "Brand Authority includes four reels per month. Additional reel editing is available as an add-on."],
-  ["Are discounts available?", "Launch discounts, commitment plans, referral rewards and eligible website combination discounts are available. Eligibility and scope are confirmed in the proposal."],
+  ["How do I request a quotation?", "Select the services you require and complete our quotation request form. Our team will review your requirements and contact you to discuss your project."],
+  ["Can I request multiple services together?", "Yes. You can select multiple services within a single quotation request, allowing us to understand your overall requirements and prepare a coordinated proposal."],
   ["What is the difference between landing page design and development?", "Landing page design is a design-only add-on. The development package includes the development deliverables listed in our catalogue."],
 
   ['What benefit will a website provide to my business?', 'A clear website helps interested customers discover your services, understand your offer and contact you. It gives your business a consistent place to present information.'],
@@ -110,11 +111,11 @@ export const faq = [
   ],
   [
     "How much does a website cost?",
-    "Website pricing depends on the number of pages and features. Compare the four development packages on our pricing page.",
+    "Website quotations depend on the number of pages, design requirements, functionality, integrations and ongoing support. Share your requirements through our quotation form for a personalised proposal.",
   ],
   [
-    "How is project pricing determined?",
-    "The selected package, custom features and third-party costs are confirmed in the project proposal.",
+    "How is the project quotation determined?",
+    "Your quotation is based on the selected services, project scope, required features, deliverables and any third-party integrations. We review your requirements before preparing a personalised proposal.",
   ],
   [
     "How long will my project take?",
@@ -177,6 +178,12 @@ export function safeUrl(raw) {
   }
 }
 export const socialProfile = safeUrl(env.VITE_SOCIAL_URL || "https://www.instagram.com/tech.siddhi/");
+export const socialProfiles = [
+  { name: "X", url: "https://x.com/siddhi_tech" },
+  { name: "Reddit", url: "https://www.reddit.com/user/Siddhi_Tech/" },
+  { name: "Instagram", url: socialProfile },
+].filter((profile) => profile.url);
+
 
 export function whatsapp(
   number,

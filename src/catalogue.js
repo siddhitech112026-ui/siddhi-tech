@@ -8,52 +8,14 @@ const [web, brand, social, print, seo, care, combined] = [
   "combination-packages",
 ];
 
-const money = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
-const priceSuffix = { monthly: "/month", post: "/post", story: "/story" };
-
-function entry(service, slug, name, amount, features = [], options = {}) {
-  const {
-    billingType = "one-time",
-    priceType = amount === null ? "quote" : "fixed",
-  } = options;
-  const base = amount === null ? "" : money.format(amount);
-  const qualifier = { starting: " onwards", minimum: "+" }[priceType] || "";
-  const unit = priceSuffix[billingType] || "";
-  const price = base
-    ? base + unit + qualifier
-    : priceType === "pending"
-      ? "Request pricing"
-      : "Request a quote";
-  return {
-    service,
-    slug,
-    name,
-    amount,
-    price,
-    features,
-    billingType,
-    priceType,
-    currency: "INR",
-    verificationStatus:
-      priceType === "pending"
-        ? "pending-verification"
-        : "verified-from-brochure",
-    ...options,
-  };
+function entry(service, slug, name, features = [], options = {}) {
+  return { service, slug, name, features, billingType: "one-time", ...options };
 }
-
-function line(service, slug, name, amount, options = {}) {
-  return entry(service, slug, name, amount, [], {
-    kind: "individual",
-    ...options,
-  });
+function line(service, slug, name, options = {}) {
+  return entry(service, slug, name, [], { kind: "individual", ...options });
 }
 function scopeLines(service, items) {
-  return items.map(([slug, name]) => line(service, slug, name, null));
+  return items.map(([slug, name]) => line(service, slug, name));
 }
 
 export const packages = [
@@ -61,7 +23,6 @@ export const packages = [
     web,
     "landing-page",
     "Landing Page",
-    8999,
     [
       "Single-page responsive website",
       "Business introduction",
@@ -80,7 +41,6 @@ export const packages = [
     web,
     "business-website",
     "Business Website",
-    19999,
     [
       "Up to 5 pages",
       "Custom professional design",
@@ -103,7 +63,6 @@ export const packages = [
     web,
     "professional-website",
     "Professional Website",
-    29999,
     [
       "Up to 8–10 pages",
       "Custom UI/UX design",
@@ -122,7 +81,6 @@ export const packages = [
     web,
     "premium-website",
     "Premium Website",
-    39999,
     [
       "Up to 15 pages",
       "Premium custom UI/UX",
@@ -140,15 +98,12 @@ export const packages = [
     },
   ),
 
-  line(brand, "logo-design", "Logo Design", 999, { priceType: "starting" }),
-  line(brand, "business-card-design", "Business Card Design", 499, {
-    priceType: "starting",
+  line(brand, "logo-design", "Logo Design", { }),
+  line(brand, "business-card-design", "Business Card Design", {
   }),
-  line(brand, "brochure-flyer-design", "Brochure / Flyer Design", 1499, {
-    priceType: "starting",
+  line(brand, "brochure-flyer-design", "Brochure / Flyer Design", {
   }),
-  line(brand, "branding-packages", "Branding Packages", 1999, {
-    priceType: "starting",
+  line(brand, "branding-packages", "Branding Packages", {
   }),
   ...scopeLines(brand, [
     ["brand-identity", "Brand Identity"],
@@ -162,29 +117,25 @@ export const packages = [
     ["brand-assets", "Brand Assets"],
   ]),
 
-  line(social, "social-media-post", "Social Media Post Design", 299, {
+  line(social, "social-media-post", "Social Media Post Design", {
     billingType: "post",
   }),
-  line(social, "story-design", "Story Design", 199, { billingType: "story" }),
-  line(social, "cover-banner-design", "Cover / Banner Design", 499, {
-    priceType: "starting",
+  line(social, "story-design", "Story Design", { billingType: "story" }),
+  line(social, "cover-banner-design", "Cover / Banner Design", {
   }),
-  line(social, "carousel-promo-design", "Carousel / Promo Design", 799, {
-    priceType: "starting",
+  line(social, "carousel-promo-design", "Carousel / Promo Design", {
   }),
   line(
     social,
     "monthly-social-media-handling",
     "Monthly Social Media Handling",
-    9999,
-    { priceType: "starting", billingType: "monthly" },
+    { billingType: "monthly" },
   ),
 
   entry(
     social,
     "starter-boost",
     "Starter Boost",
-    9999,
     [
       "12 branded post designs",
       "Posting and basic scheduling on 2 platforms",
@@ -198,7 +149,6 @@ export const packages = [
     social,
     "growth-pro",
     "Growth Pro",
-    17999,
     [
       "20–24 posts and 4 stories per month",
       "Social media handling on 3 platforms",
@@ -213,7 +163,6 @@ export const packages = [
     social,
     "brand-authority",
     "Brand Authority",
-    29999,
     [
       "30 posts, 8 stories and 4 reels per month",
       "Full social media handling on all platforms",
@@ -226,15 +175,13 @@ export const packages = [
     { billingType: "monthly" },
   ),
 
-  line(print, "flyer", "Flyer", 499, { priceType: "starting" }),
-  line(print, "poster", "Poster", 599, { priceType: "starting" }),
-  line(print, "bifold-brochure", "Bifold Brochure", 1499),
-  line(print, "trifold-brochure", "Trifold Brochure", 1999),
-  line(print, "product-catalogue", "Product Catalogue", 2499, {
-    priceType: "starting",
+  line(print, "flyer", "Flyer", { }),
+  line(print, "poster", "Poster", { }),
+  line(print, "bifold-brochure", "Bifold Brochure"),
+  line(print, "trifold-brochure", "Trifold Brochure"),
+  line(print, "product-catalogue", "Product Catalogue", {
   }),
-  line(print, "banner-standee", "Banner / Standee", 799, {
-    priceType: "starting",
+  line(print, "banner-standee", "Banner / Standee", {
   }),
   ...scopeLines(print, [
     ["pamphlets", "Pamphlets"],
@@ -250,7 +197,6 @@ export const packages = [
     seo,
     "basic-seo",
     "Basic SEO",
-    2499,
     [
       "Keyword research",
       "On-page SEO",
@@ -263,7 +209,6 @@ export const packages = [
     seo,
     "local-seo",
     "Local SEO",
-    3999,
     [
       "All Basic SEO features",
       "Google Business Profile",
@@ -277,7 +222,6 @@ export const packages = [
     seo,
     "growth-seo",
     "Growth SEO",
-    5999,
     [
       "All Local SEO features",
       "Content optimization",
@@ -292,7 +236,6 @@ export const packages = [
     care,
     "basic-maintenance",
     "Basic",
-    999,
     [
       "Uptime monitoring",
       "Security checks",
@@ -306,7 +249,6 @@ export const packages = [
     care,
     "standard-maintenance",
     "Standard",
-    1999,
     [
       "All Basic features",
       "Weekly backups",
@@ -320,7 +262,6 @@ export const packages = [
     care,
     "premium-maintenance",
     "Premium",
-    2999,
     [
       "All Standard features",
       "Priority bug fixes",
@@ -331,18 +272,16 @@ export const packages = [
     { billingType: "monthly" },
   ),
 
-  entry(combined, "business-starter-kit", "Business Starter Kit", 6499),
+  entry(combined, "business-starter-kit", "Business Starter Kit"),
   entry(
     combined,
     "professional-business-kit",
     "Professional Business Kit",
-    16999,
     [],
     { tier: "Flagship" },
   ),
-  entry(combined, "business-growth-kit", "Business Growth Kit", 28999),
-  entry(combined, "premium-launch-kit", "Premium Launch Kit", 44999, [], {
-    priceType: "minimum",
+  entry(combined, "business-growth-kit", "Business Growth Kit"),
+  entry(combined, "premium-launch-kit", "Premium Launch Kit", [], {
   }),
 ];
 
@@ -355,26 +294,8 @@ function service(
   capabilities,
   first,
 ) {
-  const entry = packages.find((item) => item.slug === first);
-  const startingPrice =
-    "From " +
-    money.format(entry.amount) +
-    (priceSuffix[entry.billingType] || "");
-  return {
-    slug,
-    title,
-    short,
-    description,
-    headline,
-    capabilities,
-    startingPrice:
-      slug === social
-        ? "Design services from " +
-          packages.find((p) => p.slug === "story-design").price +
-          " · Monthly management from " +
-          packages.find((p) => p.slug === "starter-boost").price
-        : startingPrice,
-  };
+  return { slug, title, short, description, headline, capabilities };
+
 }
 
 export const services = [
@@ -490,75 +411,19 @@ export const categories = [
   },
 ];
 
-export function enquiryUrl(item) {
-  const query = new URLSearchParams({
-    service: item.service,
-    package: item.slug,
-  });
-  return "/contact?" + query;
+export function quotationUrl({ service, package: packageSlug, addon } = {}) {
+  const query = new URLSearchParams();
+  if (categories.some(c => c.slug === service)) {
+    query.set("service", service);
+    if (packages.some(p => p.service === service && p.slug === packageSlug)) query.set("package", packageSlug);
+  }
+  if (addons.some(a => a.slug === addon)) query.set("addon", addon);
+  return "/quotation" + (query.size ? "?" + query : "");
 }
-
-export const offers = [
-  {
-    slug: "launch-offer",
-    name: "Launch Offer",
-    headline: "15% OFF",
-    description: "Get 15% off your first month on any monthly package.",
-  },
-  {
-    slug: "3-month-commitment",
-    name: "3-Month Commitment",
-    headline: "1 Week Extra",
-    description: "Pay for 3 months and get 1 week of extra services free.",
-  },
-  {
-    slug: "6-month-plan",
-    name: "6-Month Plan",
-    headline: "Save 10%",
-    description: "Save 10% and get a free logo refresh or brand kit.",
-  },
-  {
-    slug: "referral-reward",
-    name: "Referral Reward",
-    headline: "₹1,000 OFF",
-    description:
-      "Refer a business and both of you get ₹1,000 off your next invoice.",
-  },
-  {
-    slug: "add-on-combo",
-    name: "Add-On Combo",
-    headline: "20% OFF",
-    description:
-      "Add a website or landing page to any Growth Pro or Brand Authority plan at 20% off.",
-  },
-];
+export function enquiryUrl(item) { return quotationUrl({ service: item.service, package: item.slug }); }
 export const addons = [
-  {
-    slug: "extra-reel",
-    name: "Extra reel (video editing)",
-    amount: 999,
-    billingType: "each",
-    price: money.format(999) + " each",
-  },
-  {
-    slug: "landing-page-design",
-    name: "Landing page design (design only)",
-    amount: 4999,
-    billingType: "one-time",
-    price: money.format(4999),
-  },
-  {
-    slug: "google-business-profile",
-    name: "Google Business Profile setup",
-    amount: 1999,
-    billingType: "one-time",
-    price: money.format(1999),
-  },
-  {
-    slug: "content-calendar",
-    name: "Monthly content calendar",
-    amount: 1499,
-    billingType: "monthly",
-    price: money.format(1499) + "/month",
-  },
+  { slug: "extra-reel", name: "Extra reel (video editing)" },
+  { slug: "landing-page-design", name: "Landing page design (design only)" },
+  { slug: "google-business-profile", name: "Google Business Profile setup" },
+  { slug: "content-calendar", name: "Monthly content calendar" },
 ];

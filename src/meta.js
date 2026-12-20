@@ -1,10 +1,10 @@
 import { services } from "./catalogue";
-import { env, safeUrl, socialProfile, phone, email } from "./content";
+import { env, safeUrl, socialProfiles, phone, email } from "./content";
 export const navigation = [
   ["/", "Home"],
   ["/about", "About"],
   ["/services", "Services"],
-  ["/pricing", "Pricing"],
+  ["/quotation", "Request a Quote"],
   ["/industries", "Industries"],
   ["/process", "Our Process"],
   ["/contact", "Contact"],
@@ -16,8 +16,8 @@ const descriptions = {
     "Meet the Bengaluru design and technology studio helping businesses develop a consistent professional identity.",
   "/services":
     "Explore six studio services, from responsive websites and brand identities to local visibility and maintenance.",
-  "/pricing":
-    "Compare Siddhi Tech website packages, branding and promotional design rates, monthly SEO and maintenance plans in Indian rupees.",
+  "/quotation":
+    "Request a personalised quotation for website development, branding, graphic design, social media management, SEO and digital services from Siddhi Tech Solution in Bengaluru.",
   "/industries":
     "Find website, design and branding services for ten industries including construction, healthcare, restaurants and retail.",
   "/process":
@@ -64,7 +64,7 @@ export function metadata(path) {
     logo: new URL("/logo.png", origin).href,
     telephone: phone,
     email,
-    ...(socialProfile && { sameAs: [socialProfile] }),
+    ...(socialProfiles.length && { sameAs: socialProfiles.map((profile) => profile.url) }),
     areaServed: { "@type": "City", name: "Bengaluru" },
   };
   const graph = [

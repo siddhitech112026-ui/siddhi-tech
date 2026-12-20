@@ -10,7 +10,7 @@ const routes = [
   "/",
   "/about",
   "/services",
-  "/pricing",
+  "/quotation",
   "/industries",
   "/process",
   "/contact",
@@ -97,33 +97,16 @@ test("keyboard menu, navigation, showcase and FAQ", async ({ page }) => {
     await expect(faq).toHaveAttribute("aria-expanded", "false");
   }
 });
-test("every pricing entry maps to the correct contact selection", async ({
-  page,
-}) => {
-  await page.goto("/pricing");
-  for (const c of categories) {
-    const nav = page.getByRole("navigation", { name: "Pricing categories" });
-    await nav.locator('[href$="' + c.slug + '"]').click();
-    const items = packages.filter((p) => p.service === c.slug);
-    for (const item of items)
-      await expect(
-        page.locator('.pc-section a[href="' + enquiryUrl(item) + '"]'),
-      ).toHaveCount(1);
-    await page.locator(".pc-section a").first().click();
-    await expect(page.locator("select[name=service]")).toHaveValue(c.slug);
-    await page.goBack();
-  }
+test("quotation selections and legacy links", async ({ page }) => {
+  await page.goto('/pricing?category=website-development');
+  await expect(page).toHaveURL(/quotation\?service=website-development/);
+  await expect(page.getByLabel('Website Development', {exact:true})).toBeChecked();
   for (const p of packages) {
     await page.goto(enquiryUrl(p));
-    await expect(page.locator("[name=package]")).toHaveValue(p.slug);
+    await expect(page.getByRole('group', {name: categories.find(c => c.slug === p.service).title + ' requirements'}).getByLabel('Optional package')).toHaveValue(p.name);
   }
-  await page.goto("/contact?service=invalid&package=invalid");
-  await expect(page.locator("[name=service]")).toHaveValue("");
-  await expect(page.locator("select[name=service]:invalid")).toHaveCount(1);
-  await page.goto("/unknown-route");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Page not found.",
-  );
+  await page.goto('/quotation?service=invalid&package=invalid');
+  await expect(page.locator('.quote-option input:checked')).toHaveCount(0);
 });
 test("motion, static HTML and reduced motion", async ({ page, request }) => {
   const errors = [];
@@ -140,9 +123,9 @@ test("motion, static HTML and reduced motion", async ({ page, request }) => {
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page
     .getByRole("dialog")
-    .getByRole("link", { name: "Pricing", exact: true })
+    .getByRole("link", { name: "Request a Quote", exact: true })
     .click();
-  await expect(page).toHaveURL(/pricing$/);
+  await expect(page).toHaveURL(/quotation$/);
   await page.goto("/");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
@@ -182,17 +165,13 @@ test("both workflows, industry rows and desktop services navigation", async ({
   await expect(page.locator(".industry-grid a")).toHaveCount(0);
 });
 
-test("updated catalogue, offer and add-on enquiries", async ({ page }) => {
-  await page.goto("/pricing?category=social-media-digital-design");
-  const section = page.locator(".pc-section").first();
-  for (const text of ["Starter Boost", "₹9,999/month", "Growth Pro", "₹17,999/month", "Most Popular", "Brand Authority", "₹29,999/month"]) await expect(section.getByText(text, { exact: true }).first()).toBeVisible();
-  await expect(page.locator("#offers .pc-card")).toHaveCount(5);
-  await expect(page.locator("#add-ons .pc-card")).toHaveCount(4);
-  await page.locator('#offers a[href="/contact?offer=6-month-plan"]').click();
-  await expect(page.getByText(/Selected offer: 6-Month Plan/)).toBeVisible();
-  await page.goto("/contact?service=social-media-digital-design&package=social-media-basic");
-  await expect(page.locator("[name=service]")).toHaveValue("social-media-digital-design");
-  await expect(page.locator("[name=package]")).toHaveValue("");
-  await page.goto("/contact?addon=landing-page-design");
-  await expect(page.getByText(/Selected add-on: Landing page design/)).toContainText("₹4,999");
+test("quotation supports multiple services and add-ons", async ({ page }) => {
+  await page.goto('/quotation?addon=landing-page-design');
+  await expect(page.getByLabel('Landing page design (design only)')).toBeChecked();
+  await page.getByLabel('Website Development', {exact:true}).check();
+  await page.getByLabel('Branding & Graphic Design', {exact:true}).check();
+  await expect(page.getByRole('group', {name:'Website Development requirements'})).toBeVisible();
+  await expect(page.getByRole('group', {name:'Branding & Graphic Design requirements'})).toBeVisible();
+  await page.getByLabel('Website Development', {exact:true}).uncheck();
+  await expect(page.getByRole('group', {name:'Website Development requirements'})).toHaveCount(0);
 });

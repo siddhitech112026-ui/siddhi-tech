@@ -1,15 +1,20 @@
 import React, { useEffect, useRef, useState, lazy, Suspense, Component } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { Routes, Route, Link, useLocation, Navigate } from "react-router-dom";
 import { Menu, X, ArrowUp } from "lucide-react";
 import { MotionController, RouteMotion, scrollToTop } from "./motion/runtime";
 import Home from "./Beyond";
 import Analytics from "./seo/Analytics";
-import { Pricing } from "./Pricing";
+import Quotation from "./Quotation";
 import { services } from "./catalogue";
 import { ContactLinks } from "./ContactLinks";
-import { socialProfile } from "./content";
 import { navigation, metadata } from "./meta";
 import ContactPage from "./Contact";
+function LegacyPricing() {
+  const { search } = useLocation();
+  const category = new URLSearchParams(search).get("category");
+  const valid = [...services.map(s => s.slug), "combination-packages"].includes(category);
+  return <Navigate replace to={"/quotation" + (valid ? "?service=" + encodeURIComponent(category) : "")} />;
+}
 const ComponentDemos = lazy(() => import("./components/ComponentDemos"));
 const pageNames = [
   "About",
@@ -135,7 +140,7 @@ function Header() {
               ["/", "Home"],
               ["/about", "About"],
               ["/services", "Services"],
-              ["/pricing", "Pricing"],
+              ["/quotation", "Request a Quote"],
               ["/industries", "Industries"],
               ["/process", "Our Process"],
             ].map(([url, n]) =>
@@ -151,7 +156,6 @@ function Header() {
                 </Link>
               ),
             )}
-            <ContactLinks compact />
           </nav>
           <Link className="btn primary head-cta" to="/contact">
             Let's Talk <span className="cta-arrow" aria-hidden="true">↗</span>
@@ -259,10 +263,7 @@ function Footer() {
         <span>© Siddhi Tech Solution</span>
         <Link to="/privacy-policy">Privacy policy</Link>
         <Link to="/terms-and-conditions">Terms &amp; conditions</Link>
-        {socialProfile && (
-          <a href={socialProfile}>Social profile</a>
-        )}
-        <a href="/documents/siddhi-tech-brochure.pdf">Studio brochure</a>
+        <Link to="/quotation">Request a Quote</Link>
       </div>
     </footer>
   );
@@ -345,7 +346,8 @@ export default function App({ pages = lazyPages, Contact = ContactPage }) {
                   element={<Detail service={s} />}
                 />
               ))}
-              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/quotation" element={<Quotation />} />
+              <Route path="/pricing" element={<LegacyPricing />} />
               <Route path="/industries" element={<Industries />} />
               <Route path="/process" element={<Process />} />
               <Route path="/contact" element={<Contact key={search} />} />

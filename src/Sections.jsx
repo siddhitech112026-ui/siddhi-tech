@@ -16,7 +16,7 @@ import {
   Plus,
 } from "lucide-react";
 import { industries, steps, benefits, faq } from "./content";
-import { services, packages, addons } from "./catalogue";
+import { services } from "./catalogue";
 import { ServiceMedia } from "./ServiceMedia";
 const icons = [
   Store,
@@ -83,7 +83,7 @@ export function ServiceCards() {
         <Link to={"/services/" + s.slug} className="service-card" key={s.slug}>
           <ServiceMedia index={i} />
           <div className="service-text">
-            <small>{s.startingPrice}</small>
+            <small>Tailored to your business</small>
             <h3>{s.title}</h3>
             <p>{s.description}</p>
             <span>
@@ -177,31 +177,7 @@ export function FAQ() {
               aria-hidden={open !== i}
             >
               <div>
-                <p>
-                  {q === "How much does a website cost?"
-                    ? "Landing pages start at " +
-                      packages.find((p) => p.slug === "landing-page")?.price +
-                      ". "
-                    : ""}
-                  {a}
-                  {q === "Do you provide website maintenance?" &&
-                    " Plans start at " +
-                      packages.find((p) => p.slug === "basic-maintenance")
-                        .price +
-                      "."}
-                  {q === "Do you provide reels?" &&
-                    " Extra reel editing costs " +
-                      addons.find((a) => a.slug === "extra-reel").price +
-                      "."}
-                  {q ===
-                    "What is the difference between landing page design and development?" &&
-                    " Design costs " +
-                      addons.find((a) => a.slug === "landing-page-design")
-                        .price +
-                      " and development costs " +
-                      packages.find((p) => p.slug === "landing-page").price +
-                      "."}
-                </p>
+                <p>{a}</p>
               </div>
             </div>
           </div>
@@ -227,7 +203,7 @@ export function CTA() {
           <Link className="btn light" to="/contact">
             Start a Project
           </Link>{" "}
-          <Link className="textlink" to="/pricing">
+          <Link className="textlink" to="/quotation">
             Explore Packages
           </Link>
         </div>

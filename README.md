@@ -1,6 +1,6 @@
 # Siddhi Tech Solution · Beyond Digital
 
-A static, multi-page studio website built with React, JavaScript, Vite, Tailwind CSS and React Router. All six service pages, the pricing catalogue and the remaining public routes have pre-rendered HTML. React adds navigation, comparisons, enquiry selection and interactive demonstrations in the browser.
+A static, multi-page studio website built with React, JavaScript, Vite, Tailwind CSS and React Router. All six service pages, the quotation page and the remaining public routes have pre-rendered HTML. React adds navigation, comparisons, enquiry selection and interactive demonstrations in the browser.
 
 ## Run locally
 
@@ -29,15 +29,15 @@ The deployable site is in `dist/`. The intermediate server-rendering bundle in `
 | Services, packages, monthly rates, individual services and combination kits | `src/catalogue.js` |
 | Industries, FAQs, workflows, mission and vision | `src/content.js` |
 | Interactive showcase and illustrations | `src/Beyond.jsx`, `src/ServiceMedia.jsx`, `public/beyond/` |
-| Pricing presentation and comparison | `src/Pricing.jsx`, `src/pricing.css` |
+| Service package presentation | `src/ServicePackages.jsx`, `src/pricing.css` |
 | Studio, process, industries, legal pages and service detail layout | `src/Pages.jsx` |
 | Route titles, descriptions and structured data | `src/meta.js` |
 
-Change the numeric rupee amount, billing type, price qualifier or features in the catalogue. The presenter formats amounts using Indian grouping. A null amount can represent a quote or a pending price according to its price type. Preserve each entry's slug so existing enquiry URLs continue working. The five-page updated brochure is the current source of prices.
+Maintain service and package names, slugs, billing classification and deliverables in the catalogue. Commercial amounts must not be published. The quotation form uses `src/quotationConfig.js` and `src/components/QuotationForm.jsx`; submissions use the existing Web3Forms access key.
 
-To add a service, add catalogue entries and a service record with a unique slug, headline, description, capabilities and starting-price entry. Add its full and small WebP plates to the service media list in the same order. Navigation, service routes, metadata, the pricing selector and the generated pages read these records. Extend the integration tests if the new category introduces a new interaction.
+To add a service, add catalogue entries and a service record with a unique slug, headline, description, capabilities and capabilities. Add its full and small WebP plates to the service media list in the same order. Navigation, service routes, metadata, the quotation form and the generated pages read these records. Extend the integration tests if the new category introduces a new interaction.
 
-The client portfolio requires owner approval. For a future portfolio, obtain the client's permission, approved images, descriptions, attribution and accessibility text. Add the route, metadata and navigation only when the page contains approved work. The approved five-page brochure is served from public/documents/siddhi-tech-brochure.pdf.
+The client portfolio requires owner approval. For a future portfolio, obtain the client's permission, approved images, descriptions, attribution and accessibility text. Add the route, metadata and navigation only when the page contains approved work. The public brochure download is disabled until a price-free replacement is approved.
 
 The supplied logo, brochures and inspector files are preserved in `siddhi-tech/`. Only public assets in `public/` enter the production build. Font licence notices ship in `public/licenses/`.
 
@@ -57,7 +57,6 @@ Copy `.env.example` to `.env.local` for local configuration or set the same vari
 | VITE_WHATSAPP_NUMBER | International number including country code |
 | VITE_SITE_URL | Final HTTPS site origin for canonicals, sharing URLs, robots and sitemap |
 | VITE_SOCIAL_URL | Approved studio social profile |
-| VITE_APPROVED_BROCHURE_URL | Owner-approved public HTTPS PDF location |
 
 Create a public access key for the receiving mailbox through Web3Forms. Configure the provider's available spam protection and allowed domains. The form includes a honeypot, browser field validation and a duplicate-submit guard. It sends JSON to the provider's public submission endpoint. The confirmation requires a successful HTTP response and a positive provider acknowledgement. A failed response preserves entered values for retry. Without a key the contact page explains the unavailable state and displays any other configured contact channels.
 
@@ -75,7 +74,7 @@ The browser suite serves the production output on localhost port 4173. It uses s
 
 ## Deploy
 
-1. Review [pending owner decisions](docs/PENDING_CONTENT.md), especially contact delivery, brochure pricing and draft legal terms.
+1. Review [pending owner decisions](docs/PENDING_CONTENT.md), especially contact delivery, brochure replacement and draft legal terms.
 2. Use a static host such as Cloudflare Pages or Netlify. Select this directory as the project root, set the Node version and build-time variables, use `npm run build` and publish only `dist/`.
 3. Configure the custom domain and DNS in the host's dashboard. Use the exact final HTTPS origin as `VITE_SITE_URL` and rebuild. The build generates `sitemap.xml` and its robots declaration once that origin is supplied.
 4. Serve directory index files for friendly routes. The build creates each route's own `index.html` and a root `404.html`. Use the latter with a 404 status for unknown paths. Avoid a blanket 200 rewrite to the homepage.

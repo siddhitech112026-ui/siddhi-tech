@@ -591,6 +591,9 @@ footer {
   background: var(--color-obsidian);
   color: white;
 }
+.beyond-contact .contact-brand-x {
+  filter: invert(1);
+}
 .beyond-contact aside p {
   color: #c8c0d4;
 }

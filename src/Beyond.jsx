@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Pause, Play, ArrowUpRight } from "lucide-react";
 import { services } from "./catalogue";
 import { IndustryList, ServiceCards, Timeline, FAQ } from "./Sections";
-import { PricePreview } from "./Pricing";
+import { QuotationPreview } from "./ServicePackages";
 import Contact from "./Contact";
 import { ServiceMedia } from "./ServiceMedia";
 function Cinema() {
@@ -211,7 +211,7 @@ function Showroom() {
               Explore service <ArrowUpRight size={18} />
             </Link>
           </div>
-          <small>{service.startingPrice} · Illustrative service concept</small>
+          <small>Illustrative service concept</small>
         </div>
       </div>
     </section>
@@ -463,7 +463,7 @@ export default function Beyond() {
           </Link>
         </div>
       </section>
-      <PricePreview />
+      <QuotationPreview />
       <section className="wrap section trust">
         <h2>
           Clear scope.
@@ -472,14 +472,14 @@ export default function Beyond() {
         </h2>
         <div>
           <p>
-            Published prices give you a starting point. Your proposal confirms
+            Your personalised proposal confirms
             deliverables, revisions, third-party costs and the support included.
           </p>
           <p>
             You’ll have direct communication throughout the project, with
             approvals at the agreed milestones.
           </p>
-          <Link to="/pricing" className="textlink">
+          <Link to="/quotation" className="textlink">
             Explore packages
           </Link>
         </div>

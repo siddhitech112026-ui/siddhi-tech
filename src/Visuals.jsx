@@ -338,7 +338,7 @@ export function Showcase() {
       </div>
       <div className="st-showcase-links">
         <Link to="/services">Explore Our Services</Link>
-        <Link to="/pricing">View Pricing</Link>
+        <Link to="/quotation">Request a Quote</Link>
       </div>
     </section>
   );

@@ -48,7 +48,7 @@ export default function Analytics() {
   useEffect(() => {
     if (!active) return;
     track("page_view", { page_path: location.pathname, page_location: window.location.origin + location.pathname, page_title: document.title });
-    if (location.pathname === "/pricing") track("pricing_view");
+    if (location.pathname === "/quotation") track("quotation_view");
     if (location.pathname.startsWith("/services/")) track("service_view", { service: location.pathname.split("/").pop() });
   }, [location.pathname, consent]);
   useEffect(() => {
@@ -57,15 +57,9 @@ export default function Analytics() {
       const anchor = event.target.closest?.("a[href]");
       if (!anchor) return;
       const href = anchor.getAttribute("href") || "";
-      const name = href.startsWith("tel:") ? "phone_click" : href.startsWith("mailto:") ? "email_click" : /wa\.me|api\.whatsapp\.com/.test(href) ? "whatsapp_click" : href.includes("brochure.pdf") ? "brochure_download" : null;
+      const name = href.startsWith("tel:") ? "phone_click" : href.startsWith("mailto:") ? "email_click" : /wa\.me|api\.whatsapp\.com/.test(href) ? "whatsapp_click" : null;
       if (name) track(name, { page_path: location.pathname });
-      if (href.startsWith("/pricing?category=")) track("pricing_category_select", { category: new URL(href, window.location.origin).searchParams.get("category") });
-      if (href.startsWith("/contact?")) {
-        const params = new URL(href, window.location.origin).searchParams;
-        for (const [key, eventName] of [["package", "package_select"], ["offer", "offer_enquiry"], ["addon", "add_on_enquiry"]]) {
-          if (params.has(key)) track(eventName, { selection: params.get(key) });
-        }
-      }
+
     }
     let started = false;
     function focus(event) {

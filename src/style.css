@@ -966,7 +966,7 @@ select:user-invalid {
 }
 .contact-links-compact {
   flex-wrap: nowrap;
-  gap: 14px;
+  gap: 5px;
 }
 .contact-links-compact a {
   justify-content: center;
@@ -978,3 +978,17 @@ select:user-invalid {
   object-fit: contain;
   flex-shrink: 0;
 }
+
+
+@media (max-width: 700px) {
+  .menu-cols nav { flex: 0 1 38%; min-width: 0; }
+  .menu-cols > div { flex: 1 1 0; min-width: 0; }
+  .menu-cols > div > a { overflow-wrap: anywhere; }
+  .menu-cols .contact-links { width: 100%; flex-direction: row; align-items: center; gap: 4px; }
+  .menu-cols .contact-links a { max-width: 100%; min-width: 0; }
+  .menu-cols .contact-links a span { min-width: 0; overflow-wrap: anywhere; }
+}
+
+.contact-links a { width: 40px; height: 40px; justify-content: center; flex: 0 0 40px; }
+.contact-links { gap: 4px; }
+.contact-links a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }

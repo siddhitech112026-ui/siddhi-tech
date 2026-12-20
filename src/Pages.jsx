@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Timeline, Benefits, IndustryList, CTA } from "./Sections";
 import { ServiceMedia as ServiceArt } from "./ServiceMedia";
-import { Prices } from "./Pricing";
+import { ServicePackages } from "./ServicePackages";
 import { services } from "./catalogue";
 import { mission, vision, env, email, phone } from "./content";
 import { ContactLinks } from "./ContactLinks";
@@ -36,7 +36,7 @@ export function Services() {
             <article className="service-card" key={s.slug}>
               <ServiceArt index={i} />
               <div className="service-text">
-                <small>{s.startingPrice}</small>
+                <small>Tailored to your business</small>
                 <h2 style={{ fontSize: "2.2rem", marginBlock: "10px" }}>
                   {s.title}
                 </h2>
@@ -51,14 +51,14 @@ export function Services() {
                 <Link className="btn outline" to={"/services/" + s.slug}>
                   Service details
                 </Link>
-                <Link className="textlink" to={"/contact?service=" + s.slug}>
+                <Link className="textlink" to={"/quotation?service=" + s.slug}>
                   Enquire
                 </Link>
               </div>
             </article>
           ))}
         </div>
-        <Prices service="combination-packages" />
+        <ServicePackages service="combination-packages" />
       </section>
       <CTA />
     </>
@@ -77,7 +77,7 @@ export function Detail({ service: s }) {
             <small className="eyebrow">{s.title}</small>
             <h1>{s.headline}</h1>
             <p>{s.description}</p>
-            <Link className="btn primary" to={"/contact?service=" + s.slug}>
+            <Link className="btn primary" to={"/quotation?service=" + s.slug}>
               Discuss your project
             </Link>
           </div>
@@ -93,7 +93,7 @@ export function Detail({ service: s }) {
             ))}
           </ul>
         </section>
-        <Prices service={s.slug} />
+        <ServicePackages service={s.slug} />
         <section className="section" aria-labelledby="related-services">
           <h2 id="related-services">Related services</h2>
           <p>Build a consistent presence with complementary services from our Bengaluru studio.</p>
@@ -102,7 +102,7 @@ export function Detail({ service: s }) {
               <li key={item.slug}><Link to={"/services/" + item.slug}>{item.title}</Link></li>
             ))}
           </ul>
-          <Link to="/pricing">Explore all service pricing</Link>
+          <Link to="/quotation">Explore our quotation process</Link>
         </section>
         <ContactLinks
           message={
@@ -178,7 +178,7 @@ export function About() {
       </section>
       <section className="wrap section">
         <h2>How we work together.</h2>
-        <p>Start with our <Link to="/pricing">published packages and pricing</Link>,
+        <p>Start with our <Link to="/quotation">personalised project proposals</Link>,
           then <Link to="/contact">discuss your brief with the studio</Link>. We agree
           on deliverables and costs before design begins.</p>
         <Timeline />
@@ -278,7 +278,7 @@ export function Legal({ privacy }) {
         ],
         [
           "Pricing and payment",
-          "Published prices guide package selection. The project proposal confirms the final price, payment schedule and scope.",
+          "The project proposal confirms the agreed commercial terms, payment schedule and scope.",
         ],
         [
           "Client inputs",

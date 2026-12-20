@@ -1,12 +1,12 @@
 import React from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { Check, ChevronDown, Layers3, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Check, ChevronDown } from "lucide-react";
 import {
   categories,
   enquiryUrl,
   packages,
-  offers,
   addons,
+  quotationUrl,
 } from "./catalogue.js";
 
 const web = "website-development";
@@ -14,12 +14,7 @@ const combined = "combination-packages";
 const terms =
   "Final scope, payment terms and third-party charges follow your project proposal.";
 
-function actionText(item) {
-  if (item.service === combined) return "Request package details";
-  if (item.priceType === "quote") return "Request a quote";
-  if (item.priceType === "pending") return "Request pricing";
-  return "Enquire now";
-}
+function actionText() { return "Request a Quote"; }
 
 function Enquire({ item }) {
   return (
@@ -47,11 +42,6 @@ function PackageCard({ item, preview = false }) {
         {item.tier || categories.find((c) => c.slug === item.service)?.short}
       </span>
       <h3>{item.name}</h3>
-      <div
-        className={"pc-price" + (item.amount === null ? " pc-text-price" : "")}
-      >
-        {item.price}
-      </div>
       <div className="pc-frequency">{frequency}</div>
       {item.idealFor && <p className="pc-fit">{item.idealFor}</p>}
       {!preview && item.features.length > 0 && (
@@ -74,7 +64,7 @@ function PackageCard({ item, preview = false }) {
   );
 }
 
-function IndividualPrices({ items }) {
+function IndividualServices({ items }) {
   return (
     <div className="pc-table-area">
       <table className="pc-rate-table">
@@ -82,7 +72,6 @@ function IndividualPrices({ items }) {
         <thead>
           <tr>
             <th scope="col">Service</th>
-            <th scope="col">Price</th>
             <th scope="col">
               <span className="pc-sr">Enquiry</span>
             </th>
@@ -92,9 +81,6 @@ function IndividualPrices({ items }) {
           {items.map((item) => (
             <tr key={item.slug}>
               <th scope="row">{item.name}</th>
-              <td>
-                {item.priceType === "quote" ? "By quotation" : item.price}
-              </td>
               <td>
                 <Enquire item={item} />
               </td>
@@ -120,7 +106,6 @@ function WebsiteComparison({ items }) {
         item.features.find((f) => f.includes("bug-fix")) ||
         "Confirm in proposal",
     ],
-    ["Development price", (item) => item.price],
   ];
   return (
     <details className="pc-compare">
@@ -161,7 +146,7 @@ function WebsiteComparison({ items }) {
   );
 }
 
-export function Prices({ service }) {
+export function ServicePackages({ service }) {
   const slug = typeof service === "string" ? service : service.slug;
   const category = categories.find((c) => c.slug === slug);
   if (!category) return null;
@@ -172,7 +157,7 @@ export function Prices({ service }) {
     <section
       className="pc-section"
       key={slug}
-      aria-label={category.title + " pricing"}
+      aria-label={category.title + " packages"}
     >
       <div className="pc-section-head">
         <h2>{category.title}</h2>
@@ -186,7 +171,8 @@ export function Prices({ service }) {
         </div>
       )}
       {slug === web && <WebsiteComparison items={plans} />}
-      {singles.length > 0 && <IndividualPrices items={singles} />}
+      {singles.length > 0 && <IndividualServices items={singles} />}
+      {slug === "social-media-digital-design" && <div className="pc-table-area"><h3>Optional add-ons</h3><ul>{addons.map(addon => <li key={addon.slug}>{addon.name} — <Link to={quotationUrl({ addon: addon.slug })}>Request a Quote</Link></li>)}</ul></div>}
       {slug === "website-maintenance" && (
         <p className="pc-note">
           Website packages include the bug-fix period listed for each build.
@@ -199,112 +185,6 @@ export function Prices({ service }) {
   );
 }
 
-export function Pricing() {
-  const [params] = useSearchParams();
-  const current =
-    categories.find((c) => c.slug === params.get("category")) || categories[0];
-  return (
-    <div className="pc-page">
-      <header className="pc-page-intro">
-        <p className="pc-eyebrow">
-          <Layers3 size={15} aria-hidden="true" /> Pricing
-        </p>
-        <h1>
-          Professional services.
-          <br />
-          <em>Honest pricing.</em>
-        </h1>
-        <p>
-          Choose the solution that fits your business today, with room to grow
-          tomorrow.
-        </p>
-      </header>
-      <nav className="pc-nav" aria-label="Pricing categories">
-        {categories.map((c) => (
-          <Link
-            key={c.slug}
-            to={"/pricing?category=" + c.slug}
-            preventScrollReset
-            aria-current={current.slug === c.slug ? "page" : undefined}
-          >
-            {c.slug === web ? "Website Development" : c.short}
-          </Link>
-        ))}
-      </nav>
-      <Prices service={current} />
-      <section className="pc-section" id="offers">
-        <div className="pc-section-head">
-          <h2>Deals &amp; Offers</h2>
-          <p>
-            Offer eligibility, combination terms and final scope are confirmed
-            in the project proposal. Ad budgets are extra.
-          </p>
-        </div>
-        <div className="pc-grid pc-count-3">
-          {offers.map((offer) => (
-            <article className="pc-card" key={offer.slug}>
-              <span className="pc-card-meta">
-                <Sparkles size={16} aria-hidden="true" /> {offer.name}
-              </span>
-              <h3>{offer.headline}</h3>
-              <p>{offer.description}</p>
-              <Link className="pc-enquire" to={"/contact?offer=" + offer.slug}>
-                Enquire About Offer
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="pc-section" id="add-ons">
-        <div className="pc-section-head">
-          <h2>Optional Add-Ons</h2>
-        </div>
-        <div className="pc-grid pc-count-4">
-          {addons.map((addon) => (
-            <article className="pc-card" key={addon.slug}>
-              <h3>{addon.name}</h3>
-              <div className="pc-price">{addon.price}</div>
-              <Link className="pc-enquire" to={"/contact?addon=" + addon.slug}>
-                Enquire about add-on
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
+export function QuotationPreview() {
+  return <section className="pc-preview"><div className="pc-preview-head"><h2>Your business is unique.<br/><em>Your solution should be too.</em></h2></div><p>From websites and branding to digital marketing, we tailor every project to your business goals, requirements and desired outcomes. Your personalised proposal defines the project scope and deliverables.</p><div className="actions"><Link className="btn outline" to="/services">Explore Our Services</Link> <Link className="btn primary" to="/quotation">Request a Quote</Link></div></section>;
 }
-
-export function PricePreview() {
-  const selected = [
-    "landing-page",
-    "branding-packages",
-    "basic-seo",
-    "business-starter-kit",
-  ];
-  return (
-    <section className="pc-preview" aria-labelledby="pricing-preview-title">
-      <div className="pc-preview-head">
-        <h2 id="pricing-preview-title">
-          Premium creativity.
-          <br />
-          <em>Transparent pricing.</em>
-        </h2>
-        <Link to="/pricing" className="pc-all">
-          View all packages
-        </Link>
-      </div>
-      <div className="pc-grid pc-count-4">
-        {selected.map((slug) => (
-          <PackageCard
-            preview
-            key={slug}
-            item={packages.find((p) => p.slug === slug)}
-          />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export default Pricing;

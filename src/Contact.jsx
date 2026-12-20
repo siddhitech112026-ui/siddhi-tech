@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { track } from "./seo/Analytics";
 import { Link, useSearchParams } from "react-router-dom";
-import { categories, packages, offers, addons } from "./catalogue";
+import { categories, packages, addons } from "./catalogue";
 import { industries, env } from "./content";
 import { ContactLinks } from "./ContactLinks";
 export default function Contact({ compact = false }) {
@@ -20,7 +20,6 @@ export default function Contact({ compact = false }) {
   const [status, setStatus] = useState("idle"),
     lock = useRef(false);
   const pkg = packages.find((p) => p.service === service && p.slug === pack);
-  const offer = offers.find((item) => item.slug === params.get("offer"));
   const addon = addons.find((item) => item.slug === params.get("addon"));
   const key = env.VITE_WEB3FORMS_ACCESS_KEY;
   async function submit(event) {
@@ -41,10 +40,8 @@ export default function Contact({ compact = false }) {
           ...data,
           service: categories.find((s) => s.slug === service)?.title,
           package: pkg?.name || "",
-          package_price: pkg?.price || "",
           billing_frequency: pkg?.billingType || "",
-          offer: offer?.name || "",
-          addon: addon ? addon.name + " — " + addon.price : "",
+          addon: addon ? addon.name : "",
           access_key: key,
           subject: "New Siddhi Tech project enquiry",
         }),
@@ -92,22 +89,14 @@ export default function Contact({ compact = false }) {
         <p>Bengaluru, Karnataka, India</p>
         <ContactLinks
           message={
-            offer
-              ? "Hello Siddhi Tech Solution, I would like to enquire about your " +
-                offer.name +
-                " offer. Please share the eligible packages and terms."
-              : addon
+            addon
                 ? "Hello Siddhi Tech Solution, I would like to enquire about " +
                   addon.name +
-                  " (" +
-                  addon.price +
-                  ")."
+                  "."
                 : pkg
                   ? "Hello Siddhi Tech Solution, I am interested in " +
                     pkg.name +
-                    " (" +
-                    pkg.price +
-                    "). Please share scope and timeline details."
+                    ". Please share scope and timeline details."
                   : service
                     ? "Hello Siddhi Tech Solution, I would like to discuss " +
                       categories.find((s) => s.slug === service)?.title +
@@ -126,11 +115,11 @@ export default function Contact({ compact = false }) {
           </div>
         ) : (
           <form onSubmit={submit}>
-            {(offer || addon) && (
+            {addon && (
               <p className="full notice">
-                Selected {offer ? "offer" : "add-on"}:{" "}
-                {offer?.name || addon?.name}
-                {addon ? " — " + addon.price : ""}. Scope and eligibility are
+                Selected add-on:{" "}
+                {addon?.name}
+                . Scope and eligibility are
                 confirmed in the proposal.
               </p>
             )}
@@ -221,27 +210,9 @@ export default function Contact({ compact = false }) {
                     .filter((p) => p.service === service)
                     .map((p) => (
                       <option key={p.slug} value={p.slug}>
-                        {p.name} — {p.price}
+                        {p.name}
                       </option>
                     ))}
-                </select>
-              </label>
-            )}
-            {!compact && (
-              <label>
-                Estimated budget
-                <select name="budget">
-                  <option value="">Select budget</option>
-                  {[
-                    "Below ₹5,000",
-                    "₹5,000–₹10,000",
-                    "₹10,000–₹25,000",
-                    "₹25,000–₹50,000",
-                    "Above ₹50,000",
-                    "Not decided yet",
-                  ].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
                 </select>
               </label>
             )}

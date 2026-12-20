@@ -5,6 +5,7 @@ test("service preview keeps its geometry on hover and opens the correct detail p
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/services");
+  await expect(page.locator(".service-directory")).toBeVisible();
   const card = page.locator(".service-card").first();
   await card.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.fonts.ready);

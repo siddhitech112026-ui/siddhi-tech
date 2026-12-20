@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/pricing", "has": [{ "type": "query", "key": "category", "value": "(?<category>website-development|branding-graphic-design|social-media-digital-design|marketing-promotional-design|seo-digital-visibility|website-maintenance|combination-packages)" }], "destination": "/quotation?service=:category", "permanent": true },
+    { "source": "/pricing", "destination": "/quotation", "permanent": true },
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.siddhitech.store" }],

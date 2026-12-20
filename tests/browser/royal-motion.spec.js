@@ -43,7 +43,7 @@ test("service navigation works without native transitions and hash links reach t
   );
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.getByRole("link", { name: "Explore Our Services" }).click();
+  await page.locator('a[href="#services"]').click();
   await expect(page).toHaveURL(/#services$/);
   await page.locator("a.service-card").first().click();
   await expect(page.locator(".detail-intro h1")).toBeVisible();
