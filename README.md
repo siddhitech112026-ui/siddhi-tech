@@ -33,9 +33,9 @@ The deployable site is in `dist/`. The intermediate server-rendering bundle in `
 | Studio, process, industries, legal pages and service detail layout | `src/Pages.jsx` |
 | Route titles, descriptions and structured data | `src/meta.js` |
 
-Maintain service and package names, slugs, billing classification and deliverables in the catalogue. Commercial amounts must not be published. The quotation form uses `src/quotationConfig.js` and `src/components/QuotationForm.jsx`; submissions use the existing Web3Forms access key.
+Maintain service and package names, slugs, billing classification and deliverables in the catalogue. Commercial amounts must not be published. The quotation form uses `src/quotationConfig.js`, `src/components/QuotationForm.jsx` and `src/quotationPayload.js`; submissions use the existing Web3Forms access key and separate fields for dashboard exports. See [Web3Forms submission setup](docs/WEB3FORMS_SETUP.md).
 
-To add a service, add catalogue entries and a service record with a unique slug, headline, description, capabilities and capabilities. Add its full and small WebP plates to the service media list in the same order. Navigation, service routes, metadata, the quotation form and the generated pages read these records. Extend the integration tests if the new category introduces a new interaction.
+To add a service, add catalogue entries and a service record with a unique slug, headline, description and capabilities. Add its full and small WebP plates to the service media list in the same order. Navigation, service routes, metadata, the quotation form and the generated pages read these records. Extend the integration tests if the new category introduces a new interaction.
 
 The client portfolio requires owner approval. For a future portfolio, obtain the client's permission, approved images, descriptions, attribution and accessibility text. Add the route, metadata and navigation only when the page contains approved work. The public brochure download is disabled until a price-free replacement is approved.
 

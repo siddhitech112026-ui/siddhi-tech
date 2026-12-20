@@ -25,8 +25,13 @@ export default function Contact({ compact = false }) {
   async function submit(event) {
     event.preventDefault();
     if (!key || lock.current) return;
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    if (data.botcheck) return;
+    const formData = new FormData(event.currentTarget);
+    if (formData.get("botcheck")) return;
+    const data = Object.fromEntries(
+      [...formData.entries()]
+        .filter(([name, value]) => name !== "botcheck" && typeof value === "string" && value.trim())
+        .map(([name, value]) => [name, value.trim()]),
+    );
     lock.current = true;
     setStatus("sending");
     try {
@@ -39,9 +44,11 @@ export default function Contact({ compact = false }) {
         body: JSON.stringify({
           ...data,
           service: categories.find((s) => s.slug === service)?.title,
-          package: pkg?.name || "",
-          billing_frequency: pkg?.billingType || "",
-          addon: addon ? addon.name : "",
+          ...(pkg && { package: pkg.name, billing_frequency: pkg.billingType }),
+          ...(addon && { addon: addon.name }),
+          request_type: "General enquiry",
+          source_page: compact ? "/" : "/contact",
+          submitted_at: new Date().toISOString(),
           access_key: key,
           subject: "New Siddhi Tech project enquiry",
         }),

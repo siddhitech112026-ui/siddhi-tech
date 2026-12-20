@@ -29,3 +29,6 @@
   .quote-jump { display: inline-flex; margin-top: 1.25rem; }
   .quotation-page aside ol, .quotation-page aside ul { margin: 1rem 0; }
 }
+
+.quote-help { color: var(--color-text-secondary); font-size: .9rem; line-height: 1.5; }
+.quote-service-details { background: var(--color-surface); }

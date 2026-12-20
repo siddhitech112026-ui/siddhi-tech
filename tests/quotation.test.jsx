@@ -23,7 +23,7 @@ describe('quotation requests', () => {
     render(<MemoryRouter initialEntries={['/quotation?service=website-development&package=business-website']}><QuotationForm /></MemoryRouter>);
     const web = screen.getByRole('group', {name:'Website Development requirements'});
     expect(within(web).getByLabelText('Optional package').value).toBe('Business Website');
-    fireEvent.change(within(web).getByLabelText('Existing domain availability'), {target:{value:'Available'}});
+    fireEvent.change(within(web).getByLabelText('Existing domain availability'), {target:{value:'Yes'}});
     fireEvent.click(screen.getByLabelText('Branding & Graphic Design'));
     fireEvent.click(screen.getByLabelText('Website Development'));
     fireEvent.change(screen.getByLabelText('Full name *'), {target:{value:'Test customer'}});
@@ -33,9 +33,13 @@ describe('quotation requests', () => {
     fireEvent.submit(screen.getByRole('button', {name:'Request My Quotation'}).form);
     await screen.findByRole('alert');
     const payload = JSON.parse(fetch.mock.calls[0][1].body);
-    expect(payload.summary).toContain('Branding & Graphic Design');
-    expect(payload.summary).not.toContain('Existing domain availability');
-    expect(payload.summary).not.toMatch(/₹|package_price/);
+    expect(payload.service).toBe('Branding & Graphic Design');
+    expect(payload.name).toBe('Test customer');
+    expect(payload.email).toBe('test@example.invalid');
+    expect(payload.message).toBe('Brand identity');
+    expect(payload).not.toHaveProperty('website_existing_domain_availability');
+    expect(payload).not.toHaveProperty('summary');
+    expect(JSON.stringify(payload)).not.toMatch(/₹|package_price/);
     expect(screen.getByLabelText('Detailed project requirements *').value).toBe('Brand identity');
     fireEvent.submit(screen.getByRole('button', {name:'Request My Quotation'}).form);
     await waitFor(() => expect(screen.getByText('Your quotation request has been received.')).toBeTruthy());
